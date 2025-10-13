@@ -1,0 +1,20 @@
+.page {
+	// .page--index
+	&_index {
+		#programs {
+			& .section-head {
+				align-items: flex-start;
+				width: 100%;
+				max-width: 100%;
+			}
+
+			& .section-head__title {
+				width: fit-content;
+			}
+
+			& .section-head__subtitle {
+				width: fit-content;
+			}
+		}
+	}
+}

@@ -1,0 +1,208 @@
+{
+  "statistics": {
+    "sessions": [
+      {
+        "date": "08.10.2025",
+        "start": 1759908800694,
+        "end": 1759908802271
+      },
+      {
+        "date": "08.10.2025",
+        "start": 1759908999935,
+        "end": 1759909071153
+      },
+      {
+        "date": "08.10.2025",
+        "start": 1759909075582,
+        "end": 1759909412243
+      },
+      {
+        "date": "08.10.2025",
+        "start": 1759909416565,
+        "end": 1759912193210
+      },
+      {
+        "date": "08.10.2025",
+        "start": 1759912197796,
+        "end": 1759915468078
+      },
+      {
+        "date": "08.10.2025",
+        "start": 1759915472995,
+        "end": 1759918177668
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760082552976,
+        "end": 1760082601575
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760082605951,
+        "end": 1760094897633
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760094951615,
+        "end": 1760100624362,
+        "type": "build"
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760102066390,
+        "end": 1760102066390
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760102076422,
+        "end": 1760102807031,
+        "type": "build"
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760103224589,
+        "end": 1760106769967
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760107103341,
+        "end": 1760107871078
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760107944152,
+        "end": 1760107944152
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760107958682,
+        "end": 1760113261886
+      },
+      {
+        "date": "10.10.2025",
+        "start": 1760113335846,
+        "end": 1760113851189
+      },
+      {
+        "date": "11.10.2025",
+        "start": 1760166906938,
+        "end": 1760166906938
+      },
+      {
+        "date": "11.10.2025",
+        "start": 1760166936118,
+        "end": 1760167882135
+      },
+      {
+        "date": "11.10.2025",
+        "start": 1760169238486,
+        "end": 1760169430805
+      },
+      {
+        "date": "11.10.2025",
+        "start": 1760171321908,
+        "end": 1760171343802
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760340416225,
+        "end": 1760340416225
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760340428418,
+        "end": 1760341013446
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760341023924,
+        "end": 1760342388784
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760343819264,
+        "end": 1760347010536
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760347058833,
+        "end": 1760347058833
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760347178329,
+        "end": 1760347534118
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760347555369,
+        "end": 1760348497121,
+        "type": "build"
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760349109006,
+        "end": 1760349433493
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760352324971,
+        "end": 1760354532075
+      }
+    ],
+    "files": [
+      "spritemap.scss",
+      "_components.html",
+      "index.html",
+      "Manrope-SemiBold.ttf",
+      "Manrope-SemiBold.woff2",
+      "style.scss",
+      "extends.scss",
+      "settings.scss",
+      "circle.svg",
+      "variables.css",
+      "index.scss",
+      "logo.html",
+      "header.html",
+      "menu.html",
+      "menu.json",
+      "slides.json",
+      "links.html",
+      "links.scss",
+      "mixins.scss",
+      "header.scss",
+      "logo.scss",
+      "menu.scss",
+      "about.html",
+      "promo.html",
+      "link.html",
+      "link.scss",
+      "link.js",
+      "promo-img-1200.webp",
+      "promo.scss",
+      "defaultsection.html",
+      "heading.html",
+      "control.html",
+      "section.js",
+      "section.html",
+      "section.scss",
+      "controlSection.html",
+      "control.scss",
+      "masonry.js",
+      "cursor.scss",
+      "programms.html",
+      "programs.js",
+      "programs.scss",
+      "programs.html",
+      "programs.json",
+      "programsSection.html",
+      "teaser.html",
+      "teaser.scss",
+      "teaser.json",
+      "teaser.js",
+      "riddle.html",
+      "riddle.scss",
+      "banner.html"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+import "./riddle.scss"

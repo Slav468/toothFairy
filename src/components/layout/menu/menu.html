@@ -1,0 +1,32 @@
+<div class="header__menu menu">
+	<button type="button" data-fls-menu
+		class="menu__icon icon-menu"><span></span></button>
+	<nav class="menu__body">
+		<ul class="menu__list">
+			<each loop='item in [
+					{"href": "#","anchor": "Тарифы"},
+					{"href": "#","anchor": "База знаний"},
+					{"href": "#","anchor": "Контакты"},
+				]'>
+				<if condition="'[[active]]' === '[[item.anchor]]'">
+					<li class="menu__item menu__item_active">
+						<a href="[[item.href]]"
+							class="menu__link menu__link">[[item.anchor]]</a>
+					</li>
+				</if>
+				<else>
+					<li class="menu__item">
+						<a href="[[item.href]]"
+							class="menu__link">[[item.anchor]]</a>
+					</li>
+				</else>
+			</each>
+		</ul>
+	</nav>
+</div>
+
+
+<!-- <fetch url="@components/layout/menu/">
+	<each loop='item in response'>
+	</each>
+</fetch> -->

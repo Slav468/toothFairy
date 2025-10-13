@@ -1,0 +1,153 @@
+.menu {
+	// .menu__icon
+	&__icon {
+	}
+
+	// .menu__body
+	&__body {
+		@media (max-width: toEm($tablet)) {
+			position: fixed;
+			top: 0;
+			left: -100%;
+			overflow: auto;
+			width: 100%;
+			height: 100svh;
+			padding: 50px 15px 30px;
+			transition: left 0.3s;
+
+			&::before {
+				content: '';
+				position: fixed;
+				z-index: 2;
+				top: 0;
+				left: -100%;
+				width: 100%;
+				height: 70px;
+				transition: left 0.3s;
+			}
+
+			[data-fls-menu-open] & {
+				left: 0;
+
+				&::before {
+					left: 0;
+				}
+			}
+		}
+	}
+
+	// .menu__list
+	&__list {
+		display: flex;
+		gap: 40px;
+
+		@media (max-width: toEm($tablet)) {
+		}
+	}
+
+	// .menu__item
+	&__item {
+		position: relative;
+		display: inline-flex;
+
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 0;
+			height: 1px;
+			background-color: var(--button-border-bottom-gray, #e0e0e0);
+		}
+
+		&_active {
+			&::after {
+				width: 100%;
+			}
+
+			& .menu__link {
+				color: var(--color-text-blue, #1077ff);
+			}
+		}
+	}
+
+	// .menu__link
+	&__link {
+		display: inline-flex;
+		padding-block: 5px;
+		font-size: 20px;
+		font-weight: 400;
+		line-height: 26px;
+		color: var(--color-text-gray-dark, #363b45);
+
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--color-text-gray-hover, #1077ff);
+			}
+		}
+
+		@media (max-width: toEm($tablet)) {
+		}
+	}
+}
+
+// Burger Icon
+.icon-menu {
+	display: none;
+
+	@media (max-width: toEm($tablet)) {
+		position: relative;
+		z-index: 5;
+		display: block;
+		width: toRem(30);
+		height: toRem(18);
+
+		@media (any-hover: none) {
+			cursor: default;
+		}
+
+		span,
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			width: 100%;
+			height: 2px;
+			background-color: #000000;
+			transition: all 0.3s ease 0s;
+		}
+
+		&::before {
+			top: 0;
+		}
+
+		&::after {
+			bottom: 0;
+		}
+
+		span {
+			top: calc(50% - 1px);
+		}
+
+		[data-fls-menu-open] & {
+			span {
+				width: 0;
+			}
+
+			&::before,
+			&::after {
+			}
+
+			&::before {
+				top: calc(50% - 1px);
+				transform: rotate(-45deg);
+			}
+
+			&::after {
+				bottom: calc(50% - 1px);
+				transform: rotate(45deg);
+			}
+		}
+	}
+}

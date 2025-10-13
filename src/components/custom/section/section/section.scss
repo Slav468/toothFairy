@@ -1,0 +1,34 @@
+.section {
+	&__content {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+
+		@include adaptiveValue('gap', 40, 24);
+	}
+
+	&-head {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		max-width: 830px;
+		max-height: toEm(200);
+
+		&__title {
+			width: fit-content;
+		}
+
+		&__subtitle {
+			width: fit-content;
+		}
+	}
+
+	&-body {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+	}
+}

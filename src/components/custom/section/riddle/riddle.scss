@@ -1,0 +1,32 @@
+.riddle {
+	// .riddle__content
+	&__content {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+	}
+
+	&-item {
+		flex: 1 1 320px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+
+		// .riddle-item__svg
+		&__svg {
+			width: 60px;
+			height: 60px;
+
+			& svg {
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		// .riddle-item__text
+		&__text {
+			text-align: start;
+		}
+	}
+}
