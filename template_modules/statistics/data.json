@@ -148,6 +148,21 @@
         "date": "13.10.2025",
         "start": 1760352324971,
         "end": 1760354532075
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760356198008,
+        "end": 1760357742455
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760357746337,
+        "end": 1760359887616
+      },
+      {
+        "date": "13.10.2025",
+        "start": 1760359891514,
+        "end": 1760359891514
       }
     ],
     "files": [
@@ -202,7 +217,14 @@
       "teaser.js",
       "riddle.html",
       "riddle.scss",
-      "banner.html"
+      "banner.html",
+      "improvementsSection.html",
+      "improvements.html",
+      "improvements.scss",
+      "faqSection.html",
+      "faq.html",
+      "faq.scss",
+      "showmore.html"
     ]
   }
 }
