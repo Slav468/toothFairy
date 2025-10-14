@@ -217,15 +217,19 @@ body {
 	}
 }
 
+.smooth-invisible-scroll {
+	overflow: auto;
+	scrollbar-width: none;
+	scroll-behavior: smooth;
+}
+
+.smooth-invisible-scroll::-webkit-scrollbar {
+	display: none;
+}
+
 .page {
 	display: flex;
 	flex-direction: column;
 
 	@include adaptiveValue('gap', 160, 80);
-
-	// & > * {
-	// 	&:last-child {
-	// 		@include adaptiveValue('padding-block-end', 160, 80);
-	// 	}
-	// }
 }
