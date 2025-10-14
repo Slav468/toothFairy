@@ -1,6 +1,8 @@
 .tabs {
 	display: flex;
 	flex-direction: column;
+	align-items: center;
+	gap: 24px;
 	width: 100%;
 
 	// .tabs__navigation
@@ -10,6 +12,7 @@
 		justify-content: flex-start;
 		align-items: center;
 		gap: 16px;
+		width: fit-content;
 		padding: 4px;
 		background: var(--color-background-bg-white, #ffffff);
 		border-radius: 40px;
@@ -34,9 +37,12 @@
 
 	// .tabs__content
 	&__content {
+		display: flex;
+		width: 100%;
 	}
 
 	// .tabs__body
 	&__body {
+		width: 100%;
 	}
 }

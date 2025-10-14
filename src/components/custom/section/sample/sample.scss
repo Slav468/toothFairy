@@ -1,0 +1,30 @@
+.sample {
+	// .sample__content
+	&__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+	}
+
+	// .sample__title
+	&__title {
+		text-transform: uppercase;
+	}
+
+	// .sample__links
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+
+		@include adaptiveValue('gap', 24, 12);
+
+		@media (max-width: toEm($mobileSmall)) {
+			& .link {
+				width: 100%;
+			}
+		}
+	}
+}

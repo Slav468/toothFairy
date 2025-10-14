@@ -46,7 +46,6 @@ const isFtp = process.argv.includes('--ftp');
 import { ignoredDirs, ignoredFiles } from './template_modules/ignored.js';
 
 import Inspect from 'vite-plugin-inspect';
-
 import qrcode from 'qrcode-terminal';
 
 const isAssets = templateConfig.server.isassets && !isWp ? `assets/` : ``;
@@ -222,6 +221,7 @@ export default defineConfig(({ command, mode, ssrBuild }) => {
           },
         },
       },
+
       {
         name: 'message-build',
         apply: 'build',

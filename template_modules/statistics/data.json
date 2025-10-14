@@ -151,7 +151,6 @@
       },
       {
         "date": "13.10.2025",
-<<<<<<< HEAD
         "start": 1760356198008,
         "end": 1760357742455
       },
@@ -164,7 +163,9 @@
         "date": "13.10.2025",
         "start": 1760359891514,
         "end": 1760359891514
-=======
+      },
+      {
+        "date": "13.10.2025",
         "start": 1760355861158,
         "end": 1760357743657
       },
@@ -177,7 +178,17 @@
         "date": "13.10.2025",
         "start": 1760360840761,
         "end": 1760365987928
->>>>>>> 9a90af72f1672532369370f1946539612cdccaa8
+      },
+      {
+        "date": "14.10.2025",
+        "start": 1760431030224,
+        "end": 1760439193152,
+        "type": "build"
+      },
+      {
+        "date": "14.10.2025",
+        "start": 1760439388620,
+        "end": 1760439801619
       }
     ],
     "files": [
@@ -233,15 +244,13 @@
       "riddle.html",
       "riddle.scss",
       "banner.html",
-<<<<<<< HEAD
       "improvementsSection.html",
       "improvements.html",
       "improvements.scss",
       "faqSection.html",
       "faq.html",
       "faq.scss",
-      "showmore.html"
-=======
+      "showmore.html",
       "bannerImg.png",
       "banner.scss",
       "basisSection.html",
@@ -252,8 +261,15 @@
       "possibilities.html",
       "possibilitiesSection.html",
       "possibilities.scss",
-      "tabs.scss"
->>>>>>> 9a90af72f1672532369370f1946539612cdccaa8
+      "tabs.scss",
+      "functionalitySection.html",
+      "functionality.html",
+      "functionality.scss",
+      "tabs.js",
+      "sample.html",
+      "sample.scss",
+      "footer.html",
+      "footer.scss"
     ]
   }
 }
