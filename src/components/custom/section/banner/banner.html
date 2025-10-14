@@ -1,24 +1,39 @@
-<section class="banner">
+<section class="banner" id='banner' data-fls-banner>
 	<div class="banner__container">
 		<div class="banner__content">
 			<div class="banner__img">
+<<<<<<< HEAD
 				<img src="@img/banners/bannerImg.png" alt="banner promo">
+=======
+				<img src="@img/banners/bannerImg.png" alt="banners content"
+					loading="lazy" decoding="async" width='920' height='395'>
+>>>>>>> 9a90af72f1672532369370f1946539612cdccaa8
 			</div>
 
 			<div class="banner__body">
-				<div class="banner__title">
-					<h2 class="h2">
-						<span>Медпрайс</span> <br>
-						Программа
-						для медицинских центров, косметологий и много другого
-					</h2>
+				<div class="banner__description">
+					<div class="h3 banner__title">
+						<h3>
+							Повысьте эффективность работы вашей клиники за счет
+							оптимизации ценообразования!
+						</h3>
+					</div>
+					<div class="t4 banner__text">
+						<p>
+							Забудьте о ручном обновлении прайс-листов и сложных
+							расчетах. Автоматизируйте процессы и сосредоточьтесь на
+							главном — ваших пациентах.
+						</p>
+					</div>
 				</div>
-				<div class="banner__text">
-					<p class="t2">
-						Управление прайс-листами: просто, понятно, эффективно
-					</p>
-				</div>
-				<div class="banner__links">
+
+				<div class="banner-link">
+					<div class="t5 banner-link__label">Пробный период 7 дней
+					</div>
+					<include
+						src="@components/custom/singleElement/link/link.html"
+						locals='{"mod":"link_dark","link":"#","text":"Попробовать бесплатно"}'>
+					</include>
 
 				</div>
 			</div>
