@@ -44,6 +44,7 @@
 		"lightgallery": "latest",
 		"nouislider": "latest",
 		"nunjucks": "latest",
+		"oslllo-svg-fixer": "latest",
 		"php-server": "latest",
 		"postcss": "latest",
 		"postcss-combine-media-query": "latest",

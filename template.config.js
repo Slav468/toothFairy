@@ -11,6 +11,10 @@ export default {
 		enable: true,
 		filename: '_components.html',
 	},
+		newpage: {
+		copyfromindex: false,
+		usetemplate: 'main',
+	},
 	git: {
 		repo: ``,
 		branch: `main`,

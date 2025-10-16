@@ -112,18 +112,18 @@
 
 	// Встановлюємо значення за замовчуванням
 	@if $keepSize != 1 and $keepSize != 3 {
-		@media (min-width: $widthFromMedia) {
+		@media (width > $widthFromMedia) {
 			#{$property}: #{$startSize}px;
 		}
 	}
 
 	// Адаптуємо розмір у проміжку між зазначеними ширинами в'юпорту
-	@media (min-width: $widthToMedia) and (max-width: $widthFromMedia) {
+	@media (width > $widthToMedia) and (width <= $widthFromMedia) {
 		#{$property}: $propertyValue;
 	}
 
 	@if $keepSize != 1 and $keepSize != 2 {
-		@media (max-width: $widthToMedia) {
+		@media (width <= $widthToMedia) {
 			#{$property}: #{$minSize}px;
 		}
 	}

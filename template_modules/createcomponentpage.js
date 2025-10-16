@@ -1,47 +1,44 @@
 // Налаштування шаблону
-import templateConfig from '../template.config.js';
+import templateConfig from '../template.config.js'
 // Логгер
-import logger from './logger.js';
-import fs from 'fs';
-import path from 'path';
+import logger from './logger.js'
+import fs from 'fs'
+import path from 'path'
 
 export default function createComponentsPage() {
-  if (
-    templateConfig.devcomponents.enable &&
-    !fs.existsSync(`src/${templateConfig.devcomponents.filename}`)
-  ) {
-    fs.writeFileSync(
-      `src/${templateConfig.devcomponents.filename}`,
-      `
+	if (templateConfig.devcomponents.enable && !fs.existsSync(`src/${templateConfig.devcomponents.filename}`)) {
+		fs.writeFileSync(`src/${templateConfig.devcomponents.filename}`, `
 <!DOCTYPE html>
 <html lang="en">
 	<include src="@components/layout/head/head.html" locals='{
-		"title":"Разработка компонентов",
+		"title":"Розробка компонентів", 
 		"preloader": {
 			"enable":"false",
 			"once":"false"
 		},
-		"keywords":"",
+		"keywords":"", 
 		"description":""
 		}'>
 	</include>
 	<style>
 		.components{
-			padding: 50px;
-			display: grid;
+			padding-block: 50px;
+			display: flex;
+			flex-direction: column;
 			gap: 30px;
 		}
 	</style>
 	<body>
 		<div class="components">
-			<div class="components__item">
+			<div class="components__container">
+				<div class="components__item">
 
+				</div>
 			</div>
 		</div>
 	</body>
 	<script type="module" src="@js/app.js"></script>
-</html>`
-    );
-    logger('Сторінка компонентів створена');
-  }
+</html>`)
+		logger('Сторінка компонентів створена')
+	}
 }

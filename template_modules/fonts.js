@@ -47,6 +47,7 @@ async function fontWork() {
 		fontHtmlCss()
 	}
 }
+
 // Створення HTML,CSS файлів та підключення шрифтів
 const fontHtmlCss = () => {
 	const fontsFiles = globSync('src/assets/fonts/*.woff2', { posix: true })
@@ -107,6 +108,11 @@ function addIconFonts() {
 				throw err;
 			}
 		});
+		fs.rm('src/assets/svgicons/fixed', { recursive: true, force: true }, err => {
+			if (err) {
+				throw err;
+			}
+		});
 		fs.writeFile(iconsCSSFile, '', cb)
 	}
 }
@@ -122,10 +128,7 @@ export const fontPlugins = [
 	// Обробка шрифтів
 	await fontWork(),
 	// Створення шрифту з SVG іконок
-	(iconsFiles.length && templateConfig.fonts.iconsfont) ? await {
-		order: 'pre',
-		...svgOptimaze(iconsFiles).then(() => { logger('_FONTS_ICONS_DONE') })
-	} : [],
+	(iconsFiles.length && templateConfig.fonts.iconsfont) ? await svgOptimaze(iconsFiles) : [],
 	(iconsFiles.length && templateConfig.fonts.iconsfont) ? {
 		order: 'post',
 		...viteSvgToWebfont({
@@ -136,7 +139,7 @@ export const fontPlugins = [
 			dest: "src/assets/svgicons/preview",
 			cssTemplate: path.resolve('template_modules/iconfont/css.hbs'),
 			htmlTemplate: path.resolve('template_modules/iconfont/html.hbs'),
-			context: path.resolve('src/assets/svgicons'),
+			context: path.resolve('src/assets/svgicons/fixed'),
 			normalize: true,
 			inline: true,
 			generateFiles: true //!iconsPreviewFiles.length

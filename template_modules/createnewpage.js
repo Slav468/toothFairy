@@ -14,8 +14,10 @@ async function createFlsPage() {
 		if (fs.existsSync(`src/${name}.html`) || fs.existsSync(`src/components/pages/${name}/${name}.html`)) {
 			logger(`_CREATE_PAGE_EXIST`, name)
 		} else {
+			let indexPage = fs.readFileSync(`src/index.html`, 'utf-8')
+			indexPage = indexPage.replace(`@components/pages/index/index.html`, `@components/pages/${name}/${name}.html`)
 			const codeForPage = `
-<template src="@components/templates/main/main.html" locals='{
+<template src="@components/templates/${templateConfig.newpage.usetemplate}/${templateConfig.newpage.usetemplate}.html" locals='{
 		"title":"${name}", 
 		"lang":"en",
 		"preloader": {
@@ -37,7 +39,7 @@ async function createFlsPage() {
 	<block name="popup"></block>
 </template>
 			`
-			fs.writeFileSync(`src/${name}.html`, codeForPage)
+			fs.writeFileSync(`src/${name}.html`, templateConfig.newpage.copyfromindex ? indexPage : codeForPage)
 			fs.mkdirSync(`src/components/pages/${name}`)
 			fs.writeFileSync(`src/components/pages/${name}/${name}.scss`, `.page{\n\t&--${name}{}\n}`)
 			fs.writeFileSync(`src/components/pages/${name}/${name}.html`, `<script type="module" src="@components/pages/${name}/${name}.js"></script>\n<link rel="stylesheet" href="@components/pages/${name}/${name}.scss">\n\n<main class="page page--${name}">\n</main>`)

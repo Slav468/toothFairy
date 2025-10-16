@@ -27,9 +27,9 @@ let copyIgnore = new Set()
 
 export const imagePlugins = [
 	// SVG-спрайт
-	...((templateConfig.images.svgsprite) ? [svgOptimaze(iconsFiles)] : []),
-	...((templateConfig.images.svgsprite) ? [
-		VitePluginSvgSpritemap('assets/svgicons/*.svg', {
+	//(iconsFiles.length && templateConfig.images.svgsprite && !templateConfig.fonts.iconsfont) ? await svgOptimaze() : [],
+	(iconsFiles.length && templateConfig.images.svgsprite) ? [
+		...VitePluginSvgSpritemap('assets/svgicons/*.svg', {
 			prefix: 'sprite-',
 			route: '__spritemap',
 			output: {
@@ -57,7 +57,7 @@ export const imagePlugins = [
 				}
 			}
 			// idify: (name, svg) => `sprite-${name}`,
-		})] : []),
+		})] : [],
 	// Робота с зображеннями
 	...((isProduction && !isWp) ? [{
 		name: "images",
