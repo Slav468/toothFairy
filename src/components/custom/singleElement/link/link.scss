@@ -29,11 +29,11 @@
 
 	@media (any-hover: hover) {
 		&:hover {
-			color: var(--color-text-blue, #1077ff);
+			color: var(--color-text-gray-light, #6c6c6c);
 
 			& .link__svg {
 				& svg {
-					fill: var(--color-text-blue, #1077ff);
+					fill: var(--color-text-gray-light, #6c6c6c);
 				}
 			}
 		}
