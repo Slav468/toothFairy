@@ -57,21 +57,7 @@
 		position: relative;
 		display: inline-flex;
 
-		// &::after {
-		// 	content: '';
-		// 	position: absolute;
-		// 	bottom: 0;
-		// 	left: 0;
-		// 	width: 0;
-		// 	height: 1px;
-		// 	background-color: var(--button-border-bottom-gray, #e0e0e0);
-		// }
-
 		&_active {
-			// &::after {
-			// 	width: 100%;
-			// }
-
 			& .menu__link {
 				color: var(--color-text-blue, #1077ff);
 			}
@@ -86,14 +72,12 @@
 		font-weight: 400;
 		line-height: 26px;
 		color: var(--color-text-gray-dark, #363b45);
+		transition: color 0.3s ease;
 
 		@media (any-hover: hover) {
 			&:hover {
-				color: var(--color-text-gray-hover, #1077ff);
+				color: var(--color-text-gray-hover, #bababa);
 			}
-		}
-
-		@media (max-width: toEm($tablet)) {
 		}
 	}
 }

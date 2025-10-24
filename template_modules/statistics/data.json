@@ -216,6 +216,46 @@
         "date": "16.10.2025",
         "start": 1760610991540,
         "end": 1760611035883
+      },
+      {
+        "date": "22.10.2025",
+        "start": 1761129425660,
+        "end": 1761130017079
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761296798672,
+        "end": 1761303590167
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761303654086,
+        "end": 1761303766003
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761303810871,
+        "end": 1761304110931
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761304121535,
+        "end": 1761304303797
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761304308937,
+        "end": 1761304547902
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761304552367,
+        "end": 1761311365786
+      },
+      {
+        "date": "24.10.2025",
+        "start": 1761311440537,
+        "end": 1761313354839
       }
     ],
     "files": [
@@ -296,7 +336,33 @@
       "sample.html",
       "sample.scss",
       "footer.html",
-      "footer.scss"
+      "footer.scss",
+      "contacts.html",
+      "breadcrumb.html",
+      "inner.html",
+      "breadcrumb.scss",
+      "contact.html",
+      "connection.html",
+      "social.html",
+      "connection.scss",
+      "mail.svg",
+      "cornerArrow.svg",
+      "phone.svg",
+      "social.scss",
+      "contactSection.html",
+      "form.html",
+      "form.scss",
+      "input.scss",
+      "input.html",
+      "select.scss",
+      "arrow.svg",
+      "cube.svg",
+      "iconfont.svg",
+      "iconfont.ttf",
+      "iconfont.woff2",
+      "iconfont.html",
+      "cornerArrowDown.svg",
+      "cornerArrowUp.svg"
     ]
   }
 }

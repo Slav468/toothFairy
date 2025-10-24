@@ -1,44 +1,54 @@
 // <SELECT>
 // Сніппет (HTML): sel
 .select {
-	min-width: 0;
 	position: relative;
+	display: flex;
+	width: 100%;
+	min-width: 0;
+
 	// .select__body
 	&__body {
 		position: relative;
+		display: flex;
+		width: 100%;
 	}
+
 	// .select__title
 	&__title {
-		color: inherit;
-		text-align: left;
-		border: 1px solid #d9d9d9;
-		background-color: #fff;
-		cursor: pointer;
 		width: 100%;
-		border-radius: 4px;
+		padding: 17px 16px;
+		text-align: start;
+		border-bottom: 1px solid #e4e4e4;
+		cursor: pointer;
 	}
+
 	// .select__value
 	&__value {
 		display: flex;
-		min-width: 0;
 		align-items: center;
-		height: 30px;
 		gap: 10px;
+		min-width: 0;
+		height: 30px;
+
 		> * {
 			flex: 1 1 auto;
 		}
-		&:after {
-			content: "";
-			align-self: stretch;
+
+		&::after {
+			content: '\f10d';
 			flex: 0 0 10px;
-			transition: all 0.3s ease 0s;
+			align-self: stretch;
 			display: flex;
 			justify-content: center;
 			align-items: center;
+			font-family: 'iconfont';
+			transition: all 0.3s ease 0s;
+
 			.--select-open & {
 				transform: rotate(-180deg);
 			}
 		}
+
 		&.--select-pseudo-label {
 			&::before {
 				content: attr(data-pseudo-label);
@@ -46,74 +56,93 @@
 			}
 		}
 	}
+
 	// .select__content
 	&__content {
 		flex: 1 1 auto;
-		padding: 0 10px;
 		overflow: hidden;
-		text-overflow: ellipsis;
+		padding: 0 10px;
+		font-weight: 400;
 		white-space: nowrap;
+		text-overflow: ellipsis;
+
+		@include adaptiveValue('font-size', 20, 16);
+		@include adaptiveValue('line-height', 26, 20.8);
 	}
+
 	// .select__text
 	&__text {
 		flex: 1 1 auto;
 		overflow: hidden;
-		text-overflow: ellipsis;
 		white-space: nowrap;
+		text-overflow: ellipsis;
 	}
+
 	&__input {
-		padding: 0 10px;
 		width: 100%;
-		background-color: transparent;
 		height: 100%;
+		padding: 0 10px;
+		background-color: transparent;
+
 		.--select-active & {
 			&::placeholder {
-				color: #000;
+				color: #000000;
 			}
 		}
+
 		.--select-focus & {
 			&::placeholder {
 				opacity: 0.5;
 			}
 		}
 	}
+
 	// .select__options
 	&__options {
-		color: #000;
 		position: absolute;
-		top: calc(100% - toRem(1));
-		border-radius: 0 0 4px 4px;
-		min-width: 100%;
+		top: calc(100% + toRem(5));
 		left: 0;
-		background-color: #fff;
-		border-top: 0;
-		border: 1px solid #d9d9d9;
-		border-top: 0;
-		padding: 10px 0px 5px 0px;
+		min-width: 100%;
+		background: var(--color-background-bg-white, #ffffff);
+		border: 1px solid #e4e4e4;
+		border-radius: 8px;
 	}
+
 	// .select__scroll
 	&__scroll {
-		overflow-y: auto;
-		overflow-x: hidden;
+		overflow: hidden auto;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
 		// Максимальна висота
 		max-height: toRem(200);
+
 		// Стилі скроллбару
 		.simplebar-scrollbar {
 			&::before {
-				//opacity: 1;
+				// opacity: 1;
 			}
 		}
 	}
+
 	// .select__option
 	&__option {
 		width: 100%;
-		text-align: left;
-		cursor: pointer;
 		padding: 5px 10px;
+		font-weight: 400;
+
+		@include adaptiveValue('font-size', 20, 16);
+		@include adaptiveValue('line-height', 26, 20.8);
+
+		text-align: left;
 		color: inherit;
+		cursor: pointer;
+
 		&.--select-selected {
-			background-color: #eee;
+			background-color: #eeeeee;
 		}
+
 		@media (any-hover: hover) {
 			&:hover {
 				background: #d9d9d9;
@@ -126,33 +155,36 @@
 		display: inline-flex;
 		align-items: center;
 	}
+
 	&__asset {
 	}
+
 	&__text {
 	}
 
 	&--show-top {
 		.select__options {
 			top: auto;
-			bottom: calc(100% - toRem(1));
-			border: 1px solid #d9d9d9;
-			border-bottom: 0;
-			border-radius: 4px 4px 0 0;
-			padding: 5px 0px 10px 0px;
+			bottom: calc(100% + toRem(5));
 		}
 	}
 
 	// Стан селекту
 	&.--select-open {
 	}
+
 	&.--select-disabled {
 	}
+
 	&.--select-active {
 	}
+
 	&.--select-focus {
 	}
+
 	&.--select-multiple {
 	}
+
 	&.--select-checkbox {
 	}
 }

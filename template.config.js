@@ -11,7 +11,7 @@ export default {
 		enable: true,
 		filename: '_components.html',
 	},
-		newpage: {
+	newpage: {
 		copyfromindex: false,
 		usetemplate: 'main',
 	},
@@ -54,7 +54,7 @@ export default {
 		devfiles: true,
 	},
 	fonts: {
-		iconsfont: false,
+		iconsfont: true,
 		download: false,
 	},
 	images: {

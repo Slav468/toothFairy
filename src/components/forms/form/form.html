@@ -1,4 +1,50 @@
-<form data-fls-form="ajax" data-fls-form-popup="popup" method="POST" action="php/sendmail" method="POST">
-	<input required type="email" name="form[email]" data-fls-form-errtext="Error" placeholder="E-mail" class="input">
-	<button type="submit" class="button">Send</button>
+<form id='form' class='form' data-fls-form="dev"
+	data-fls-form-popup="popup-thanks" method="POST" action="#">
+	<div class="form-head">
+		<div class="form-head__title h3">
+			<h3>Если у вас остались вопросы, <br> оставьте заявку и мы
+				свяжемся с
+				вами</h3>
+		</div>
+	</div>
+
+	<div class="form-body">
+
+		<fieldset class="form__field">
+			<label class='form__label' for="phone">Name</label>
+			<input required type="text" name="form[name]"
+				placeholder="Name*" class="input t4" id='name'
+				autocomplete='off' data-fls-input>
+		</fieldset>
+
+		<fieldset class="form__field">
+			<label class='form__label' for="phone">Phone</label>
+			<input required type="tel" name="form[phone]"
+				placeholder="Phone" class="input t4" id='phone'
+				autocomplete='off' data-fls-input>
+		</fieldset>
+
+		<fieldset class="form__field">
+			<label class='form__label' for="select-method">Connection
+				method</label>
+			<select data-fls-select name="form[select-method]"
+				id='select-method' data-fls-select-modif="form">
+				<option disabled value="" selected>Способ связи</option>
+				<option value="Telegram">Telegram</option>
+				<option value="WhatsApp">WhatsApp</option>
+				<option value="Phone">Позвонить</option>
+			</select>
+		</fieldset>
+
+	</div>
+
+	<div class="form-footer">
+		<button type="submit" class="link link_primary"
+			data-fls-link>Отправить</button>
+		<div class="form-footer__agreement t5">
+			<p>Отправляя заявку, вы соглашаетесь <br> <a href="#"><span>на
+						обработку и использование персональных данных</span></a>
+			</p>
+		</div>
+	</div>
 </form>
