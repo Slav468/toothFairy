@@ -17,7 +17,13 @@ import logger from './logger.js';
 
 const isProduction = process.env.NODE_ENV === 'production'
 const isWp = process.argv.includes('--wp')
-const isAssets = templateConfig.server.isassets && !isWp ? `assets/` : ``
+const isAssets = templateConfig.server.isassets || isWp ? `assets/` : ``
+
+const pathPrefix = isWp ? `src/components/wordpress/fls-theme/build/${isAssets}` : `dist/${isAssets}`
+
+const pathToFiles = `${pathPrefix}css/*.css`
+const pathToDev = `${pathPrefix}css/dev`
+const pathToOptimize = `${pathPrefix}css`
 
 export const stylesPlugins = [
 	// Підключення плагіну Tailwind
@@ -30,7 +36,7 @@ export const stylesPlugins = [
 		closeBundle: {
 			order: 'pre',
 			handler: async () => {
-				const cssFiles = globSync(`dist/${isAssets}css/*.css`)
+				const cssFiles = globSync(pathToFiles)
 				cssFiles.forEach(async cssFile => {
 					let content = fs.readFileSync(cssFile, 'utf-8');
 					content = content.replace(new RegExp(/\d+(\.\d+)?px/, "g"), (data) => {
@@ -50,7 +56,7 @@ export const stylesPlugins = [
 		closeBundle: {
 			order: 'pre',
 			handler: async () => {
-				const cssFiles = globSync(`dist/${isAssets}css`)
+				const cssFiles = globSync(pathToOptimize)
 				cssFiles.forEach((cssFile) => {
 					fs.readdirSync(cssFile).filter((filename) => /\.css$/.test(filename)).map((filename) => combineMediaQueries(`${cssFile}/${filename}`))
 				});
@@ -72,7 +78,7 @@ export const stylesPlugins = [
 		closeBundle: {
 			order: 'pre',
 			handler: () => {
-				const cssFiles = globSync(`dist/${isAssets}css/*.css`)
+				const cssFiles = globSync(pathToFiles)
 				if (cssFiles.length) {
 					cssFiles.forEach(async (cssFile) => {
 						const cssFileCode = fs.readFileSync(cssFile, 'utf-8')
@@ -81,14 +87,14 @@ export const stylesPlugins = [
 					})
 				}
 				if (templateConfig.fonts.download) {
-					let cssCode = fs.readFileSync(`dist/${isAssets}css/webfonts.min.css`, 'utf8')
-					cssCode = cssCode.replace(/src:\s*url\(\s*fonts/gi, `src:url(/wp-content/themes/fls-theme/assets/fonts/`)
-					fs.writeFileSync(`dist/${isAssets}css/webfonts.min.css`, cssCode, 'utf8');
+					let cssCode = fs.readFileSync(`${pathToOptimize}/webfonts.min.css`, 'utf8')
+					cssCode = cssCode.replace(/src:\s*url\(\s*fonts/gi, `src:url(/wp-content/themes/fls-theme/build/assets/fonts/`)
+					fs.writeFileSync(`${pathToOptimize}/webfonts.min.css`, cssCode, 'utf8');
 				}
 			}
 		}
 	}] : []),
-	...((isProduction && templateConfig.fonts.download) ? [{
+	...((isProduction && templateConfig.fonts.download && !isWp) ? [{
 		name: "css-download-path",
 		apply: 'build',
 		enforce: 'pre',
@@ -109,9 +115,9 @@ export const stylesPlugins = [
 		closeBundle: {
 			order: 'pre',
 			handler: () => {
-				const cssFiles = globSync(`dist/${isAssets}css/*.css`)
+				const cssFiles = globSync(pathToFiles)
 				if (cssFiles.length) {
-					!fs.existsSync(`dist/${isAssets}css/dev`) && templateConfig.styles.codesplit ? fs.mkdirSync(`dist/${isAssets}css/dev`) : null
+					!fs.existsSync(pathToDev) && templateConfig.styles.codesplit ? fs.mkdirSync(pathToDev) : null
 					cssFiles.forEach(async (cssFile) => {
 						cssFile = normalizePath(cssFile)
 						let devCssFile = cssFile.replace('.min', '')

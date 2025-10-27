@@ -12,6 +12,7 @@
 
 	// .form__field
 	&__field {
+		flex: 1 1 280px;
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -40,8 +41,10 @@
 	}
 
 	&-body {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+		display: flex;
+		flex-wrap: wrap;
+
+		// grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 
 		@include adaptiveValue('gap', 40, 16);
 
@@ -57,6 +60,15 @@
 
 		&__agreement {
 			text-align: start;
+
+			& a span {
+				@media (any-hover: hover) {
+					&:hover {
+						text-decoration: underline;
+						color: var(--color-text-gray-hover, #bababa);
+					}
+				}
+			}
 		}
 	}
 }

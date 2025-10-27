@@ -2,9 +2,7 @@
 	"Rating": {
 		"scope": "html",
 		"prefix": "rating",
-		"body": [
-			"<div data-fls-rating=\"set\" class=\"rating\"></div>"
-		],
+		"body": ["<div data-fls-rating=\"set\" class=\"rating\"></div>"],
 		"description": "Додає базовий HTML код рейтингу"
 	},
 	"Spollers": {
@@ -40,16 +38,14 @@
 	"Add PUG file": {
 		"scope": "html",
 		"prefix": "pug",
-		"body": [
-			"<pug src=\"@pug${1}\"></pug>"
-		],
+		"body": ["<pug src=\"@pug${1}\"></pug>"],
 		"description": "Додає PUG-файл в HTML"
 	},
 	"Tabs": {
 		"scope": "html",
 		"prefix": "tabs",
 		"body": [
-			"<div data-fls-tabs class=\"${1:tabs}\">\n\t<nav data-fls-tabs-titles class=\"${1:tabs}__navigation\">\n\t\t<button type=\"button\" class=\"${1:tabs}__title --tab-active\">Таб №1</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №2</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №3</button>\n\t</nav>\n\t<div data-fls-tabs-body class=\"${1:tabs}__content\">\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст першого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст другого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст третього таба\n\t\t</div>\n\t</div>\n</div>"
+			"<div data-fls-tabs class=\"${1:tabs}\">\n\t<div data-fls-tabs-titles class=\"${1:tabs}__navigation\">\n\t\t<button type=\"button\" class=\"${1:tabs}__title --tab-active\">Таб №1</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №2</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №3</button>\n\t</div>\n\t<div data-fls-tabs-body class=\"${1:tabs}__content\">\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст першого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст другого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст третього таба\n\t\t</div>\n\t</div>\n</div>"
 		],
 		"description": "Додає базовий HTML код табів"
 	},
@@ -151,25 +147,19 @@
 	"Add tooltip": {
 		"scope": "html",
 		"prefix": "tip",
-		"body": [
-			"data-fls-tippy-content=\"Підказка\""
-		],
+		"body": ["data-fls-tippy-content=\"Підказка\""],
 		"description": "Додає текст-підказку (Tippy)"
 	},
 	"Add data-required": {
 		"scope": "html",
 		"prefix": "req",
-		"body": [
-			"data-required"
-		],
+		"body": ["data-required"],
 		"description": "Додає атрибут до поля форми"
 	},
 	"Add dynamic adapt": {
 		"scope": "html",
 		"prefix": "da",
-		"body": [
-			"data-fls-dynamic=\".${1:ім'я блоку}, 768\""
-		],
+		"body": ["data-fls-dynamic=\".${1:ім'я блоку}, 768\""],
 		"description": "Додає атрибут динамічного адаптиву"
 	},
 	"Add image IBG": {
@@ -215,9 +205,7 @@
 	"Adaptiv Value": {
 		"scope": "scss",
 		"prefix": "av",
-		"body": [
-			"@include adaptiveValue(\"${1:font-size}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:font-size}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Each List": {
@@ -226,14 +214,14 @@
 		"body": [
 			"<ul class=\"$1\">",
 			"\t<each loop='item in [",
-				"\t{\"href\": \"#\",\"ancor\": \"Home\"},",
-				"\t{\"href\": \"#\",\"ancor\": \"About\"},",
-				"\t{\"href\": \"#\",\"ancor\": \"Blog\"},",
-				"\t{\"href\": \"#\",\"ancor\": \"Contacts\"}",
-				"\t]'>",
-				"\t\t<li class=\"$1__item\">",
-					"\t\t\t<a href=\"[[item.href]]\" class=\"$1__link\">[[item.ancor]]</a>",
-				"\t\t</li>",
+			"\t{\"href\": \"#\",\"ancor\": \"Home\"},",
+			"\t{\"href\": \"#\",\"ancor\": \"About\"},",
+			"\t{\"href\": \"#\",\"ancor\": \"Blog\"},",
+			"\t{\"href\": \"#\",\"ancor\": \"Contacts\"}",
+			"\t]'>",
+			"\t\t<li class=\"$1__item\">",
+			"\t\t\t<a href=\"[[item.href]]\" class=\"$1__link\">[[item.ancor]]</a>",
+			"\t\t</li>",
 			"\t</each>",
 			"</ul>"
 		],
@@ -242,57 +230,43 @@
 	"EM": {
 		"scope": "scss",
 		"prefix": "em",
-		"body": [
-			"toEm($1,$2)"
-		],
+		"body": ["toEm($1,$2)"],
 		"description": "Виклик міксину переведення в EM"
 	},
 	"REM": {
 		"scope": "scss",
 		"prefix": "r",
-		"body": [
-			"toRem($1)"
-		],
+		"body": ["toRem($1)"],
 		"description": "Виклик міксину переведення в REM"
 	},
 	"Percent": {
 		"scope": "scss",
 		"prefix": "prc",
-		"body": [
-			"percent($1,$2)"
-		],
+		"body": ["percent($1,$2)"],
 		"description": "Виклик міксину переведення в %"
 	},
 	"Percent padding": {
 		"scope": "scss",
 		"prefix": "pbp",
-		"body": [
-			"padding-bottom: percent($1,$2);"
-		],
+		"body": ["padding-bottom: percent($1,$2);"],
 		"description": "Відступ вниз із зазначенням %"
 	},
 	"Pharagraph": {
 		"scope": "html,js",
 		"prefix": "p",
-		"body": [
-			"<p>$1</p>"
-		],
+		"body": ["<p>$1</p>"],
 		"description": "Параграф тексту"
 	},
 	"Link": {
 		"scope": "html,js",
 		"prefix": "a",
-		"body": [
-			"<a href=\"$1\">$2</a>"
-		],
+		"body": ["<a href=\"$1\">$2</a>"],
 		"description": "Параграф тексту"
 	},
 	"Divade": {
 		"scope": "scss",
 		"prefix": "di",
-		"body": [
-			"math.div($1,$2)"
-		],
+		"body": ["math.div($1,$2)"],
 		"description": "Ділення чисел"
 	},
 	"Margin bottom with EM": {
@@ -304,25 +278,19 @@
 	"Margin Bottom not last-child": {
 		"scope": "scss",
 		"prefix": "mbl",
-		"body": [
-			"&:not(:last-child) {margin-bottom: $1px;}"
-		],
+		"body": ["&:not(:last-child) {margin-bottom: $1px;}"],
 		"description": "Додає нижній відступ, виключаючи останній об'єкт"
 	},
 	"Margin Bottom not last-child with EM": {
 		"scope": "scss",
 		"prefix": "mble",
-		"body": [
-			"&:not(:last-child) {margin-bottom: toEm($1, $2);}"
-		],
+		"body": ["&:not(:last-child) {margin-bottom: toEm($1, $2);}"],
 		"description": "Додає нижній відступ за винятком останнього об'єкту з переведенням у EM"
 	},
 	"Not last-child": {
 		"scope": "scss",
 		"prefix": "nlc",
-		"body": [
-			"&:not(:last-child) {\n\t$1\n}"
-		],
+		"body": ["&:not(:last-child) {\n\t$1\n}"],
 		"description": "Виключаючи останній об'єкт"
 	},
 	"Gap": {
@@ -382,41 +350,31 @@
 	"@media max": {
 		"scope": "scss",
 		"prefix": "md",
-		"body": [
-			"@media (max-width: toEm($1)){\n\t $2 \n}"
-		],
+		"body": ["@media (max-width: toEm($1)){\n\t $2 \n}"],
 		"description": "Додає медіазапит max-width з перекладом у EM"
 	},
 	"@media max (CSS)": {
 		"scope": "css",
 		"prefix": "md",
-		"body": [
-			"@media (max-width: $1px){\n\t $2 \n}"
-		],
+		"body": ["@media (max-width: $1px){\n\t $2 \n}"],
 		"description": "Додає медіазапит max-width з перекладом у EM"
 	},
 	"@media min": {
 		"scope": "scss",
 		"prefix": "mmd",
-		"body": [
-			"@media (min-width:toEm($1)){\n\t $2 \n}"
-		],
+		"body": ["@media (min-width:toEm($1)){\n\t $2 \n}"],
 		"description": "Додає медіазапит min-width з перекладом у EM"
 	},
 	"@media min (CSS)": {
 		"scope": "css",
 		"prefix": "mmd",
-		"body": [
-			"@media (min-width:$1px){\n\t $2 \n}"
-		],
+		"body": ["@media (min-width:$1px){\n\t $2 \n}"],
 		"description": "Додає медіазапит min-width з перекладом у EM"
 	},
 	"Add data-popup": {
 		"scope": "html",
 		"prefix": "pl",
-		"body": [
-			"data-fls-popup-link=\"$1\""
-		],
+		"body": ["data-fls-popup-link=\"$1\""],
 		"description": "Додає атрибут для відкриття попапа"
 	},
 	"JS Click": {
@@ -430,81 +388,61 @@
 	"document.querySelector": {
 		"scope": "javascript,typescript",
 		"prefix": "dq",
-		"body": [
-			"const ${1:var} = document.querySelector('.$2');"
-		],
+		"body": ["const ${1:var} = document.querySelector('.$2');"],
 		"description": "document.querySelector"
 	},
 	"document.querySelectorAll": {
 		"scope": "javascript,typescript",
 		"prefix": "dqa",
-		"body": [
-			"const ${1:var} =document.querySelectorAll('.$2');"
-		],
+		"body": ["const ${1:var} =document.querySelectorAll('.$2');"],
 		"description": "document.querySelectorAll"
 	},
 	"Print to console": {
 		"scope": "javascript,typescript",
 		"prefix": "log",
-		"body": [
-			"console.log('$1')"
-		],
+		"body": ["console.log('$1')"],
 		"description": "Log output to console"
 	},
 	"z-index": {
 		"scope": "scss,css",
 		"prefix": "zi",
-		"body": [
-			"z-index: ${1:1};"
-		],
+		"body": ["z-index: ${1:1};"],
 		"description": "z-index"
 	},
 	"fbpp": {
 		"scope": "scss",
 		"prefix": "fbpp",
-		"body": [
-			"flex: 0 0 percent($1, $2);"
-		],
+		"body": ["flex: 0 0 percent($1, $2);"],
 		"description": "fbpp"
 	},
 	"Padding left and right": {
 		"scope": "scss,css",
 		"prefix": "ppp",
-		"body": [
-			"padding: 0 $1px;"
-		],
+		"body": ["padding: 0 $1px;"],
 		"description": "Padding left and right"
 	},
 	"Padding top": {
 		"scope": "scss,css",
 		"prefix": "pt",
-		"body": [
-			"padding-top: $1px;"
-		],
+		"body": ["padding-top: $1px;"],
 		"description": "padding top"
 	},
 	"Padding bottom": {
 		"scope": "scss,css",
 		"prefix": "pb",
-		"body": [
-			"padding-bottom: $1px;"
-		],
+		"body": ["padding-bottom: $1px;"],
 		"description": "padding bottom"
 	},
 	"Padding left": {
 		"scope": "scss,css",
 		"prefix": "pl",
-		"body": [
-			"padding-left: $1px;"
-		],
+		"body": ["padding-left: $1px;"],
 		"description": "padding left"
 	},
 	"Padding right": {
 		"scope": "scss,css",
 		"prefix": "pr",
-		"body": [
-			"padding-right: $1px;"
-		],
+		"body": ["padding-right: $1px;"],
 		"description": "padding right"
 	},
 	"Margin bottom": {
@@ -522,47 +460,35 @@
 	"Margin left": {
 		"scope": "scss,css",
 		"prefix": "ml",
-		"body": [
-			"margin-left:  $1px;"
-		],
+		"body": ["margin-left:  $1px;"],
 		"description": "margin left"
 	},
 	"Margin right": {
 		"scope": "scss,css",
 		"prefix": "mr",
-		"body": [
-			"margin-right: $1px;"
-		],
+		"body": ["margin-right: $1px;"],
 		"description": "margin left"
 	},
 	"Margin left and right": {
 		"scope": "scss,css",
 		"prefix": "mmm",
-		"body": [
-			"margin: 0 $1px;"
-		],
+		"body": ["margin: 0 $1px;"],
 		"description": "margin left and right"
 	},
 	"Margin 0 auto": {
 		"scope": "scss,css",
 		"prefix": "mu",
-		"body": [
-			"margin: 0 auto;"
-		],
+		"body": ["margin: 0 auto;"],
 		"description": "margin center"
 	},
 	"mwn": {
 		"prefix": "mwn",
-		"body": [
-			"max-width: none;"
-		],
+		"body": ["max-width: none;"],
 		"description": "max-width none"
 	},
 	"ps": {
 		"prefix": "ps",
-		"body": [
-			"position: absolute;width: 100%;height: 100%;top: 0;left: 0;"
-		],
+		"body": ["position: absolute;width: 100%;height: 100%;top: 0;left: 0;"],
 		"description": "position absolute"
 	},
 	"art": {
@@ -595,411 +521,297 @@
 	},
 	"drt": {
 		"prefix": "drt",
-		"body": [
-			"direction: rtl;"
-		],
+		"body": ["direction: rtl;"],
 		"description": "drt"
 	},
 	"br5": {
 		"scope": "css,scss",
 		"prefix": "br5",
-		"body": [
-			"border-radius: 50%;"
-		],
+		"body": ["border-radius: 50%;"],
 		"description": "br5"
 	},
 	"bs": {
 		"prefix": "bs",
-		"body": [
-			"box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);"
-		],
+		"body": ["box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);"],
 		"description": "bs"
 	},
 	"c0": {
 		"prefix": "c0",
-		"body": [
-			"color:#000;"
-		],
+		"body": ["color:#000;"],
 		"description": "c0"
 	},
 	"wa": {
 		"prefix": "wa",
-		"body": [
-			"width: auto;"
-		],
+		"body": ["width: auto;"],
 		"description": "wa"
 	},
 	"ha": {
 		"prefix": "ha",
-		"body": [
-			"height: auto;"
-		],
+		"body": ["height: auto;"],
 		"description": "ha"
 	},
 	"color": {
 		"prefix": "c",
-		"body": [
-			"color: #${1:fff};"
-		],
+		"body": ["color: #${1:fff};"],
 		"description": "color"
 	},
 	"c1": {
 		"prefix": "c1",
-		"body": [
-			"color: #fff;"
-		],
+		"body": ["color: #fff;"],
 		"description": "c1"
 	},
 	"an": {
 		"prefix": "an",
-		"body": [
-			"animation:${1:name} 1s infinite linear;"
-		],
+		"body": ["animation:${1:name} 1s infinite linear;"],
 		"description": "aa"
 	},
 	"Transition": {
 		"prefix": "aa",
-		"body": [
-			"transition: all 0.${1:3}s;$2"
-		],
+		"body": ["transition: all 0.${1:3}s;$2"],
 		"description": "aa"
 	},
 	"ar": {
 		"prefix": "ar",
-		"body": [
-			"transform: rotate(-${1:180}deg);"
-		],
+		"body": ["transform: rotate(-${1:180}deg);"],
 		"description": "ar"
 	},
 	"as": {
 		"prefix": "as",
-		"body": [
-			"transform: scale(${1:1});"
-		],
+		"body": ["transform: scale(${1:1});"],
 		"description": "as"
 	},
 	"at": {
 		"prefix": "at",
-		"body": [
-			"transform: translate(${1:0}px,${2:0}px);$3"
-		],
+		"body": ["transform: translate(${1:0}px,${2:0}px);$3"],
 		"description": "at"
 	},
 	"att": {
 		"prefix": "att",
-		"body": [
-			"transform: translate(0px,0px) rotate(0deg) scale(1) skew(0,0);"
-		],
+		"body": ["transform: translate(0px,0px) rotate(0deg) scale(1) skew(0,0);"],
 		"description": "at"
 	},
 	"ex": {
 		"prefix": "ex",
-		"body": [
-			"@extend %${1:};"
-		],
+		"body": ["@extend %${1:};"],
 		"description": "ex"
 	},
 	"ic": {
 		"prefix": "ic",
-		"body": [
-			"@extend %ic;"
-		],
+		"body": ["@extend %ic;"],
 		"description": "ic"
 	},
 	"is": {
 		"prefix": "is",
-		"body": [
-			"img{max-width: 100%;}"
-		],
+		"body": ["img{max-width: 100%;}"],
 		"description": "is"
 	},
 	"lc": {
 		"prefix": "lc",
-		"body": [
-			"&:last-child{\n\t$0\n}"
-		],
+		"body": ["&:last-child{\n\t$0\n}"],
 		"description": "lc"
 	},
 	"fc": {
 		"prefix": "fc",
-		"body": [
-			"&:first-child{\n\t$0\n}"
-		],
+		"body": ["&:first-child{\n\t$0\n}"],
 		"description": "fc"
 	},
 	"nc": {
 		"scope": "scss",
 		"prefix": "nc",
-		"body": [
-			"&:nth-child($0){}"
-		],
+		"body": ["&:nth-child($0){}"],
 		"description": "nc"
 	},
 	"Before After": {
 		"scope": "scss",
 		"prefix": "ba",
-		"body": [
-			"&::before,&::after{\n\tcontent:'';\n\t$0\n}"
-		],
+		"body": ["&::before,&::after{\n\tcontent:'';\n\t$0\n}"],
 		"description": "ba"
 	},
 	"After": {
 		"scope": "scss",
 		"prefix": "a",
-		"body": [
-			"&::after{\n\tcontent:'';\n\t$0\n}"
-		],
+		"body": ["&::after{\n\tcontent:'';\n\t$0\n}"],
 		"description": "after"
 	},
 	"Before": {
 		"scope": "scss",
 		"prefix": "b",
-		"body": [
-			"&::before{\n\tcontent:'';\n\t$0\n}"
-		],
+		"body": ["&::before{\n\tcontent:'';\n\t$0\n}"],
 		"description": "before"
 	},
 	"Text Align Center": {
 		"prefix": "tac",
-		"body": [
-			"text-align: center;"
-		],
+		"body": ["text-align: center;"],
 		"description": "text-align: center;"
 	},
 	"hv": {
 		"prefix": "hv",
-		"body": [
-			"&:hover{\n\t$0\n}"
-		],
+		"body": ["&:hover{\n\t$0\n}"],
 		"description": "hv"
 	},
 	"hhv": {
 		"prefix": "hhv",
-		"body": [
-			"@media (any-hover: hover){\n\t&:hover{\n\t\t$0\n\t}\n}"
-		],
+		"body": ["@media (any-hover: hover){\n\t&:hover{\n\t\t$0\n\t}\n}"],
 		"description": "hhv"
 	},
 	"acc": {
 		"prefix": "acc",
-		"body": [
-			"&:active{\n\t$0\n}"
-		],
+		"body": ["&:active{\n\t$0\n}"],
 		"description": "acc"
 	},
 	"ac_css": {
 		"scope": "scss,css",
 		"prefix": "ac",
-		"body": [
-			"&._active{\n\t$0\n}"
-		],
+		"body": ["&._active{\n\t$0\n}"],
 		"description": "ac_css"
 	},
 	"ac_html": {
 		"scope": "html,kit,javascript",
 		"prefix": "ac",
-		"body": [
-			"_active"
-		],
+		"body": ["_active"],
 		"description": "ac_html"
 	},
 	"bg+ @img": {
 		"scope": "scss",
 		"prefix": "bg+",
-		"body": [
-			"background: url('@img$0') 0 0 no-repeat;"
-		],
+		"body": ["background: url('@img$0') 0 0 no-repeat;"],
 		"description": "bg+"
 	},
 	"bg+": {
 		"scope": "css",
 		"prefix": "bg+",
-		"body": [
-			"background: url('../img$0') 0 0 no-repeat;"
-		],
+		"body": ["background: url('../img$0') 0 0 no-repeat;"],
 		"description": "bg+"
 	},
 	"md1": {
 		"prefix": "md1",
-		"body": [
-			"@media (max-width:toEm(\\$pc)){\n\t $0 \n}"
-		],
+		"body": ["@media (max-width:toEm(\\$pc)){\n\t $0 \n}"],
 		"description": "md1"
 	},
 	"mmd1": {
 		"prefix": "mmd1",
-		"body": [
-			"@media (min-width:toEm(\\$pc)){\n\t $0 \n}"
-		],
+		"body": ["@media (min-width:toEm(\\$pc)){\n\t $0 \n}"],
 		"description": "md1"
 	},
 	"md2": {
 		"prefix": "md2",
-		"body": [
-			"@media (max-width:toEm(\\$tablet)){\n\t$0\n}"
-		],
+		"body": ["@media (max-width:toEm(\\$tablet)){\n\t$0\n}"],
 		"description": "md2"
 	},
 	"mmd2": {
 		"prefix": "mmd2",
-		"body": [
-			"@media (min-width:toEm(\\$tablet)){\n\t $0 \n}"
-		],
+		"body": ["@media (min-width:toEm(\\$tablet)){\n\t $0 \n}"],
 		"description": "md1"
 	},
 	"md3": {
 		"prefix": "md3",
-		"body": [
-			"@media (max-width:toEm(\\$mobile)){\n\t $0 \n}"
-		],
+		"body": ["@media (max-width:toEm(\\$mobile)){\n\t $0 \n}"],
 		"description": "md3"
 	},
 	"mmd3": {
 		"prefix": "mmd3",
-		"body": [
-			"@media (min-width:toEm(\\$mobile)){\n\t $0 \n}"
-		],
+		"body": ["@media (min-width:toEm(\\$mobile)){\n\t $0 \n}"],
 		"description": "md1"
 	},
 	"md4": {
 		"prefix": "md4",
-		"body": [
-			"@media (max-width:toEm(\\$mobileSmall)){\n\t $0 \n}"
-		],
+		"body": ["@media (max-width:toEm(\\$mobileSmall)){\n\t $0 \n}"],
 		"description": "md4"
 	},
 	"mmd4": {
 		"prefix": "mmd4",
-		"body": [
-			"@media (min-width:toEm(\\$mobileSmall)){\n\t $0 \n}"
-		],
+		"body": ["@media (min-width:toEm(\\$mobileSmall)){\n\t $0 \n}"],
 		"description": "md1"
 	},
 	"fb": {
 		"prefix": "fb",
-		"body": [
-			"display: flex;"
-		],
+		"body": ["display: flex;"],
 		"description": "fb"
 	},
 	"fbi": {
 		"prefix": "fbi",
-		"body": [
-			"display: inline-flex;"
-		],
+		"body": ["display: inline-flex;"],
 		"description": "fbi"
 	},
 	"fbo": {
 		"prefix": "fbo",
-		"body": [
-			"order:${1:1};"
-		],
+		"body": ["order:${1:1};"],
 		"description": "fbo"
 	},
 	"fbs": {
 		"prefix": "fbs",
-		"body": [
-			"justify-content:${1:space-between};"
-		],
+		"body": ["justify-content:${1:space-between};"],
 		"description": "fbs"
 	},
 	"fbai": {
 		"prefix": "fbai",
-		"body": [
-			"align-items:${1:center};"
-		],
+		"body": ["align-items:${1:center};"],
 		"description": "fbai"
 	},
 	"fbw": {
 		"prefix": "fbw",
-		"body": [
-			"flex-wrap: wrap;"
-		],
+		"body": ["flex-wrap: wrap;"],
 		"description": "fbw"
 	},
 	"fbd": {
 		"prefix": "fbd",
-		"body": [
-			"flex-direction: column;"
-		],
+		"body": ["flex-direction: column;"],
 		"description": "fbd"
 	},
 	"fbg": {
 		"prefix": "fbg",
-		"body": [
-			"flex: 1 1 100%;"
-		],
+		"body": ["flex: 1 1 100%;"],
 		"description": "fbg"
 	},
 	"fbga": {
 		"prefix": "fbga",
-		"body": [
-			"flex: 1 1 auto;"
-		],
+		"body": ["flex: 1 1 auto;"],
 		"description": "fbga"
 	},
 	"fbgh": {
 		"prefix": "fbgh",
-		"body": [
-			"flex: 0 1 50%;"
-		],
+		"body": ["flex: 0 1 50%;"],
 		"description": "fbgh"
 	},
 	"fbgt": {
 		"prefix": "fbgt",
-		"body": [
-			"flex: 0 1 33.333%;"
-		],
+		"body": ["flex: 0 1 33.333%;"],
 		"description": "fbgt"
 	},
 	"fbgq": {
 		"prefix": "fbgq",
-		"body": [
-			"flex: 0 1 25%;"
-		],
+		"body": ["flex: 0 1 25%;"],
 		"description": "fbgq"
 	},
 	"fbp CSS": {
 		"scope": "css",
 		"prefix": "fbp",
-		"body": [
-			"flex: 0 0 $1px;"
-		],
+		"body": ["flex: 0 0 $1px;"],
 		"description": "fbp"
 	},
 	"fbc": {
 		"prefix": "fbc",
-		"body": [
-			"justify-content:center;align-items: center;"
-		],
+		"body": ["justify-content:center;align-items: center;"],
 		"description": "fbc"
 	},
 	"lcm": {
 		"prefix": "lcm",
-		"body": [
-			"&:last-child{margin:0px 0px 0px 0px;}"
-		],
+		"body": ["&:last-child{margin:0px 0px 0px 0px;}"],
 		"description": "lcm"
 	},
 	"hvu": {
 		"prefix": "hvu",
-		"body": [
-			"&:hover{text-decoration: underline;}"
-		],
+		"body": ["&:hover{text-decoration: underline;}"],
 		"description": "hvu"
 	},
 	"hvn": {
 		"prefix": "hvn",
-		"body": [
-			"&:hover{text-decoration: none;}"
-		],
+		"body": ["&:hover{text-decoration: none;}"],
 		"description": "hvn"
 	},
 	"bt": {
 		"prefix": "bt",
-		"body": [
-			"body.touch &{\n\t$1\n}"
-		],
+		"body": ["body.touch &{\n\t$1\n}"],
 		"description": "bt"
 	},
 	"kf": {
@@ -1117,97 +929,73 @@
 	"Adaptiv Value margin": {
 		"scope": "scss",
 		"prefix": "avm",
-		"body": [
-			"@include adaptiveValue(\"${1:margin}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:margin}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value margin top": {
 		"scope": "scss",
 		"prefix": "avmt",
-		"body": [
-			"@include adaptiveValue(\"${1:margin-top}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:margin-top}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value margin bottom": {
 		"scope": "scss",
 		"prefix": "avmb",
-		"body": [
-			"@include adaptiveValue(\"${1:margin-bottom}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:margin-bottom}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value margin right": {
 		"scope": "scss",
 		"prefix": "avmr",
-		"body": [
-			"@include adaptiveValue(\"${1:margin-right}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:margin-right}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value margin left": {
 		"scope": "scss",
 		"prefix": "avml",
-		"body": [
-			"@include adaptiveValue(\"${1:margin-left}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:margin-left}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value padding": {
 		"scope": "scss",
 		"prefix": "avp",
-		"body": [
-			"@include adaptiveValue(\"${1:padding}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:padding}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value padding top": {
 		"scope": "scss",
 		"prefix": "avpt",
-		"body": [
-			"@include adaptiveValue(\"${1:padding-top}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:padding-top}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value padding bottom": {
 		"scope": "scss",
 		"prefix": "avpb",
-		"body": [
-			"@include adaptiveValue(\"${1:padding-bottom}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:padding-bottom}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value padding right": {
 		"scope": "scss",
 		"prefix": "avpr",
-		"body": [
-			"@include adaptiveValue(\"${1:padding-right}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:padding-right}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Adaptiv Value padding left": {
 		"scope": "scss",
 		"prefix": "avpl",
-		"body": [
-			"@include adaptiveValue(\"${1:padding-left}\", $2, $3);"
-		],
+		"body": ["@include adaptiveValue(\"${1:padding-left}\", $2, $3);"],
 		"description": "Адаптивна властивість (clamp): CSS-властивість, початкове значення, кінцеве значення, ширина початкова, ширина кінцева"
 	},
 	"Padding CSS": {
 		"scope": "scss,css",
 		"prefix": "pp",
-		"body": [
-			"padding: 0px 0px 0px 0px;"
-		],
+		"body": ["padding: 0px 0px 0px 0px;"],
 		"description": "padding"
 	},
 	"Margin CSS": {
 		"scope": "scss,css",
 		"prefix": "mm",
-		"body": [
-			"margin: 0px 0px 0px 0px;"
-		],
+		"body": ["margin: 0px 0px 0px 0px;"],
 		"description": "margin"
 	},
 	"Add Preloader": {
@@ -1229,9 +1017,9 @@
 	"Use SVG Element": {
 		"prefix": "usvg",
 		"body": [
-		"<svg>",
-		"\t<use xlink:href=\"__spritemap#sprite-${1:icon}\"></use>",
-		"</svg>"
+			"<svg>",
+			"\t<use xlink:href=\"__spritemap#sprite-${1:icon}\"></use>",
+			"</svg>"
 		],
 		"description": "Вставка SVG с use"
 	},

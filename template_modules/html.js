@@ -22,7 +22,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const isWp = process.argv.includes('--wp');
 
 export const htmlPlugins = [
-	// Пре-обробка Inclue, Extend, Expressions
+	// Пре-обробка Include, Extend, Expressions
 	prerenderHTML({}),
 	// Nunjucks
 	nunjucks(),

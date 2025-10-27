@@ -13,9 +13,9 @@ textarea {
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: center;
-	padding: 21px 16px;
+	padding: 17px 16px;
 	text-align: start;
-	border-bottom: 1px solid #e4e4e4;
+	border-bottom: 1px solid var(--border-gray-20, #e4e4e4);
 	cursor: text;
 
 	&.--form-focus {

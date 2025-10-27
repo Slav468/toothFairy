@@ -256,6 +256,36 @@
         "date": "24.10.2025",
         "start": 1761311440537,
         "end": 1761313354839
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761551531710,
+        "end": 1761552642063
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761552747267,
+        "end": 1761552747267
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761555627016,
+        "end": 1761557457418
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761557497606,
+        "end": 1761557560678
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761557566910,
+        "end": 1761566286037
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761566403183,
+        "end": 1761566483954
       }
     ],
     "files": [
@@ -362,7 +392,31 @@
       "iconfont.woff2",
       "iconfont.html",
       "cornerArrowDown.svg",
-      "cornerArrowUp.svg"
+      "cornerArrowUp.svg",
+      "intlTelInput.js",
+      "_functions.js",
+      "assets-include.php",
+      "app.js",
+      "chess.svg",
+      "class.svg",
+      "crown.svg",
+      "play.svg",
+      "plus.svg",
+      "eyenot.svg",
+      "eye.svg",
+      "vk.svg",
+      "tg.svg",
+      "wup.svg",
+      "popup.html",
+      "popup.scss",
+      "intl.js",
+      "intlTelInput.css",
+      "intl.scss",
+      "_metadata.scss",
+      "flags.webp",
+      "flags@2x.png",
+      "flags@2x.webp",
+      "globe_light@2x.png"
     ]
   }
 }

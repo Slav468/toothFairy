@@ -11,7 +11,13 @@ import fs from 'fs'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const isWp = process.argv.includes('--wp')
-const isAssets = templateConfig.server.isassets && !isWp ? `assets/` : ``
+const isAssets = templateConfig.server.isassets || isWp ? `assets/` : ``
+
+const pathPrefix = isWp ? `src/components/wordpress/fls-theme/build/${isAssets}` : `dist/${isAssets}`
+
+const pathToFiles = `${pathPrefix}js/*.js`
+const pathToDev = `${pathPrefix}js/dev`
+const pathToOptimize = `${pathPrefix}js`
 
 export const scriptsPlugins = [
 	// Обробка псевдонімів в JS-файлах
@@ -49,9 +55,9 @@ export const scriptsPlugins = [
 		closeBundle: {
 			order: 'pre',
 			handler: async () => {
-				const jsFiles = globSync(`dist/${isAssets}js/*.js`)
+				const jsFiles = globSync(pathToFiles)
 				// Створення копій
-				!fs.existsSync(`dist/${isAssets}js/dev`) ? fs.mkdirSync(`dist/${isAssets}js/dev`) : null
+				!fs.existsSync(pathToDev) ? fs.mkdirSync(pathToDev) : null
 				jsFiles.forEach(async (jsFile) => {
 					jsFile = normalizePath(jsFile)
 					const devJsFile = jsFile.replace('.min', '').replace('/js/', '/js/dev/')
@@ -63,7 +69,7 @@ export const scriptsPlugins = [
 					entryPoints: jsFiles,
 					allowOverwrite: true,
 					minify: true,
-					outdir: `dist/${isAssets}js`,
+					outdir: pathToOptimize,
 				})
 			}
 		}

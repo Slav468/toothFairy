@@ -18,8 +18,11 @@
 	--button-bg-sky: #9bc7ff;
 	--button-border-blue: #1077ff;
 	--button-border-dark: #363b45;
+	--border-gray-20: #e4e4e4;
 	--button-border-bottom-gray: #e0e0e0;
 	--color-border-gray-light: #6c6c6c;
+
+	--el-sky: #92bfff;
 
 	--fontFamily: 'Manrope', sans-serif;
 }

@@ -88,5 +88,8 @@
 	},
 	"optionalDependencies": {
 		"@img/sharp-win32-x64": "latest"
+	},
+	"dependencies": {
+		"intl-tel-input": "^25.12.2"
 	}
 }

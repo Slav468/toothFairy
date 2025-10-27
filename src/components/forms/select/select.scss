@@ -11,24 +11,26 @@
 		position: relative;
 		display: flex;
 		width: 100%;
+		border-bottom: 1px solid var(--border-gray-20, #e4e4e4);
 	}
 
 	// .select__title
 	&__title {
+		display: flex;
 		width: 100%;
 		padding: 17px 16px;
 		text-align: start;
-		border-bottom: 1px solid #e4e4e4;
 		cursor: pointer;
 	}
 
 	// .select__value
 	&__value {
 		display: flex;
+		justify-content: space-between;
 		align-items: center;
 		gap: 10px;
+		width: 100%;
 		min-width: 0;
-		height: 30px;
 
 		> * {
 			flex: 1 1 auto;
@@ -61,13 +63,14 @@
 	&__content {
 		flex: 1 1 auto;
 		overflow: hidden;
-		padding: 0 10px;
 		font-weight: 400;
-		white-space: nowrap;
-		text-overflow: ellipsis;
 
 		@include adaptiveValue('font-size', 20, 16);
 		@include adaptiveValue('line-height', 26, 20.8);
+
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--color-text-gray-light, #6c6c6c);
 	}
 
 	// .select__text
@@ -121,7 +124,7 @@
 		// Стилі скроллбару
 		.simplebar-scrollbar {
 			&::before {
-				// opacity: 1;
+				opacity: 1;
 			}
 		}
 	}
