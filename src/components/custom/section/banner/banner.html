@@ -1,8 +1,8 @@
 <section class="banner" id='banner' data-fls-banner>
 	<div class="banner__container">
-		<div class="banner__content">
+		<div class="banner__content [[blockMod]] [[backMod]]">
 			<div class="banner__img">
-				<img src="@img/banners/bannerImg.png" alt="banners content"
+				<img src="@img/banners/[[imgName]]" alt="banners content"
 					loading="lazy" decoding="async" width='920' height='395'>
 			</div>
 
@@ -10,15 +10,12 @@
 				<div class="banner__description">
 					<div class="h3 banner__title">
 						<h3>
-							Повысьте эффективность работы вашей клиники за счет
-							оптимизации ценообразования!
+							[[title]]
 						</h3>
 					</div>
 					<div class="t4 banner__text">
 						<p>
-							Забудьте о ручном обновлении прайс-листов и сложных
-							расчетах. Автоматизируйте процессы и сосредоточьтесь на
-							главном — ваших пациентах.
+							[[text]]
 						</p>
 					</div>
 				</div>
@@ -26,10 +23,24 @@
 				<div class="banner-link">
 					<div class="t5 banner-link__label">Пробный период 7 дней
 					</div>
-					<include
-						src="@components/custom/singleElement/link/link.html"
-						locals='{"mod":"link_dark","link":"#","text":"Попробовать бесплатно"}'>
-					</include>
+
+					<div class="banner-link__buttons">
+
+						<if condition="[[secondBtn.hidden !== 'true']]">
+							<include
+								src="@components/custom/singleElement/link/link.html"
+								locals='{"mod":"[[secondBtn.mod]]","link":"[[secondBtn.link]]","text":"[[secondBtn.text]]"}'>
+							</include>
+						</if>
+
+						<if condition="[[firstBtn.hidden !== 'true']]">
+							<include
+								src="@components/custom/singleElement/link/link.html"
+								locals='{"mod":"[[firstBtn.mod]]","link":"[[firstBtn.link]]","text":"[[firstBtn.text]]"}'>
+							</include>
+						</if>
+					</div>
+
 
 				</div>
 			</div>

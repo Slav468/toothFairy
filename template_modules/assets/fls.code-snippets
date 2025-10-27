@@ -45,7 +45,7 @@
 		"scope": "html",
 		"prefix": "tabs",
 		"body": [
-			"<div data-fls-tabs class=\"${1:tabs}\">\n\t<div data-fls-tabs-titles class=\"${1:tabs}__navigation\">\n\t\t<button type=\"button\" class=\"${1:tabs}__title --tab-active\">Таб №1</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №2</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №3</button>\n\t</div>\n\t<div data-fls-tabs-body class=\"${1:tabs}__content\">\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст першого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст другого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст третього таба\n\t\t</div>\n\t</div>\n</div>"
+			"<div data-fls-tabs class=\"${1:tabs}\">\n\t<nav data-fls-tabs-titles class=\"${1:tabs}__navigation\">\n\t\t<button type=\"button\" class=\"${1:tabs}__title --tab-active\">Таб №1</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №2</button>\n\t\t<button type=\"button\" class=\"${1:tabs}__title\">Таб №3</button>\n\t</nav>\n\t<div data-fls-tabs-body class=\"${1:tabs}__content\">\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст першого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст другого таба\n\t\t</div>\n\t\t<div class=\"${1:tabs}__body\">\n\t\t\tВміст третього таба\n\t\t</div>\n\t</div>\n</div>"
 		],
 		"description": "Додає базовий HTML код табів"
 	},
@@ -1027,5 +1027,36 @@
 		"prefix": "usvgi",
 		"body": ["<img src=\"__spritemap#sprite-${1:icon}-view\" alt=\"Image\">"],
 		"description": "Вставка SVG как изображения"
+	},
+	"Fetching data from json": {
+		"prefix": "fet",
+		"body": [
+			"<fetch url=\"@components/layout/menu/menu.json\">",
+			"<each loop=\"item in response\">",
+			"</each>",
+			"</fetch>"
+		],
+		"description": "Fetching data from json"
+	},
+	"Iterating over an array directly": {
+		"prefix": "ead",
+		"body": [
+			"<each loop='item in [",
+			" {\"href\": \"#\",\"anchor\": \"Services\"},",
+			" {\"href\": \"#\",\"anchor\": \"Work\"},",
+			"]'>",
+			"</each>"
+		],
+		"description": "Iterating over an array directly"
+	},
+	"Conditional construct for HTML": {
+		"prefix": "ifht",
+		"body": [
+			"<if condition=\"'[[]]' === '[[]]'\">",
+			"</if>",
+			"<else>",
+			"</else>"
+		],
+		"description": "Conditional construct for HTML"
 	}
 }

@@ -21,7 +21,7 @@ export default {
 	},
 	navpanel: {
 		dev: true,
-		build: false,
+		build: true,
 		position: 'left',
 		color: '#ffffff',
 		background: 'rgba(51, 51, 51, 0.5)',

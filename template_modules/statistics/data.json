@@ -286,6 +286,33 @@
         "date": "27.10.2025",
         "start": 1761566403183,
         "end": 1761566483954
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761566606597,
+        "end": 1761566606597
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761569981317,
+        "end": 1761570979889,
+        "type": "build"
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761571526273,
+        "end": 1761575955368
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761576032462,
+        "end": 1761576032462
+      },
+      {
+        "date": "27.10.2025",
+        "start": 1761576799758,
+        "end": 1761581473735,
+        "type": "build"
       }
     ],
     "files": [
@@ -416,7 +443,15 @@
       "flags.webp",
       "flags@2x.png",
       "flags@2x.webp",
-      "globe_light@2x.png"
+      "globe_light@2x.png",
+      "tariffs.scss",
+      "tariffs.html",
+      "breadcrumbTariffs.html",
+      "additionSection.html",
+      "addition.html",
+      "add.json",
+      "checked.svg",
+      "addition.scss"
     ]
   }
 }

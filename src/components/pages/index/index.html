@@ -25,8 +25,26 @@
     locals='{}'>
   </include>
 
-  <include src="@components/custom/section/banner/banner.html"
-    locals='{}'>
+  <include src="@components/custom/section/banner/banner.html" locals='{
+      "blockMod":"",
+      "backMod":"",
+			"imgName":"bannerImg.png",
+      "title":"Повысьте эффективность работы вашей клиники за счет оптимизации ценообразования!",
+      "text":"Забудьте о ручном обновлении прайс-листов и сложных расчетах. Автоматизируйте процессы и сосредоточьтесь на главном — ваших пациентах.",
+			"firstBtn": {
+				"hidden": "false",
+				"mod":"link_dark",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			},
+			"secondBtn": {
+				"hidden": "true",
+				"mod":"link_transparent",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			}
+
+    }'>
   </include>
 
   <include

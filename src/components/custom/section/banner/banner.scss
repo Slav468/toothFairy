@@ -3,12 +3,46 @@
 	&__content {
 		overflow: hidden;
 		display: flex;
+		justify-content: space-between;
 		background: var(--color-background-bg-blue, #1077ff)
 			url('@img/banners/bannerBg.png');
 		border-radius: 20px;
 
 		@media (max-width: toEm($tablet)) {
 			flex-direction: column-reverse;
+		}
+
+		&_reverse {
+			flex-direction: row-reverse;
+
+			@media (max-width: toEm($tablet)) {
+				flex-direction: column-reverse;
+			}
+
+			& .banner-link {
+				align-self: flex-start;
+
+				@media (max-width: toEm($tablet)) {
+					align-self: center;
+				}
+
+				@media (max-width: toEm($mobileSmall)) {
+					width: 100%;
+				}
+			}
+		}
+
+		&_light {
+			background: color-mix(
+					in srgb,
+					var(--color-background-bg-blue, #1077ff) 70%,
+					var(
+							--color-background-transparent-white-200,
+							rgba(255, 255, 255, 0.2)
+						)
+						30%
+				)
+				url('@img/banners/bannerBgLight.png');
 		}
 	}
 
@@ -22,6 +56,7 @@
 	&__body {
 		display: flex;
 		flex-direction: column;
+		justify-content: space-between;
 
 		@include adaptiveValue('gap', 32, 24);
 		@include adaptiveValue('padding-block', 40, 20);
@@ -60,9 +95,25 @@
 			align-self: center;
 		}
 
+		@media (max-width: toEm($mobileSmall)) {
+			width: 100%;
+		}
+
 		// .banner-link__label
 		&__label {
 			color: var(--color-text-white, #ffffff);
+		}
+
+		&__buttons {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			align-items: center;
+			gap: 8px;
+
+			& .link {
+				flex: 1 1 40%;
+			}
 		}
 	}
 }

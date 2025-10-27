@@ -148,7 +148,7 @@
 
 		@media (any-hover: hover) {
 			&:hover {
-				background: #d9d9d9;
+				background-color: var(--color-background-bg-page, #f5f7f9);
 			}
 		}
 	}
