@@ -13,7 +13,7 @@ export default {
 	},
 	newpage: {
 		copyfromindex: false,
-		usetemplate: 'main',
+		usetemplate: 'breadcrumb',
 	},
 	git: {
 		repo: ``,
@@ -61,8 +61,8 @@ export default {
 		svgsprite: true,
 		optimize: {
 			enable: true,
-			edithtml: false,
-			sizes: [600, 1200],
+			edithtml: true,
+			sizes: [768, 1300],
 			dpi: [],
 			attrignore: 'data-fls-image-ignore',
 			modernformat: {

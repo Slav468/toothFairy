@@ -313,6 +313,27 @@
         "start": 1761576799758,
         "end": 1761581473735,
         "type": "build"
+      },
+      {
+        "date": "28.10.2025",
+        "start": 1761631853534,
+        "end": 1761634348031
+      },
+      {
+        "date": "28.10.2025",
+        "start": 1761634394372,
+        "end": 1761645761420
+      },
+      {
+        "date": "28.10.2025",
+        "start": 1761645844397,
+        "end": 1761657391438,
+        "type": "build"
+      },
+      {
+        "date": "28.10.2025",
+        "start": 1761657629104,
+        "end": 1761657997231
       }
     ],
     "files": [
@@ -451,7 +472,21 @@
       "addition.html",
       "add.json",
       "checked.svg",
-      "addition.scss"
+      "addition.scss",
+      "noticeSection.html",
+      "notice.html",
+      "tarifSection.html",
+      "tariff.js",
+      "tariff.html",
+      "peoples.svg",
+      "sheets.svg",
+      "tariff.scss",
+      "simile.html",
+      "spollers.scss",
+      "simile.scss",
+      "task.svg",
+      "manager.svg",
+      "cross.svg"
     ]
   }
 }

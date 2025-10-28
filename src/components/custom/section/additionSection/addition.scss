@@ -6,7 +6,7 @@
 
 	&__content {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(314px, 395px), 1fr));
+		grid-template-columns: repeat(4, 1fr);
 
 		@include adaptiveValue('gap', 24, 15);
 
@@ -16,8 +16,8 @@
 			grid-template-columns: repeat(auto-fit, minmax(min(200px, 300px), 1fr));
 		}
 
-		@media (max-width: toEm($mobile)) {
-			grid-template-columns: repeat(auto-fit, minmax(min(172px, 370px), 1fr));
+		@media (max-width: toEm($mobileSmall)) {
+			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 

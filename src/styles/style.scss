@@ -232,4 +232,10 @@ body {
 	flex-direction: column;
 
 	@include adaptiveValue('gap', 160, 80);
+
+	& #notice {
+		& .section-head {
+			max-width: 1095px;
+		}
+	}
 }

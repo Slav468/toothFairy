@@ -1,7 +1,15 @@
-import { FLS, slideUp, slideDown, slideToggle, dataMediaQueries, getHash, setHash } from "@js/common/functions.js";
+import {
+	FLS,
+	slideUp,
+	slideDown,
+	slideToggle,
+	dataMediaQueries,
+	getHash,
+	setHash,
+} from '@js/common/functions.js';
 
 // Підключення базових стилів
-import "./tabs.scss";
+import './tabs.scss';
 
 export function tabs() {
 	const tabs = document.querySelectorAll('[data-fls-tabs]');
@@ -10,7 +18,7 @@ export function tabs() {
 	if (tabs.length > 0) {
 		const hash = getHash();
 
-		FLS(`_FLS_TABS_START`, tabs.length)
+		FLS(`_FLS_TABS_START`, tabs.length);
 
 		if (hash && hash.startsWith('tab-')) {
 			tabsActiveHash = hash.replace('tab-', '').split('-');
@@ -18,16 +26,16 @@ export function tabs() {
 		tabs.forEach((tabsBlock, index) => {
 			tabsBlock.classList.add('--tab-init');
 			tabsBlock.setAttribute('data-fls-tabs-index', index);
-			tabsBlock.addEventListener("click", setTabsAction);
+			tabsBlock.addEventListener('click', setTabsAction);
 			initTabs(tabsBlock);
 		});
 
 		// Отримання слойлерів з медіа-запитами
-		let mdQueriesArray = dataMediaQueries(tabs, "flsTabs");
+		let mdQueriesArray = dataMediaQueries(tabs, 'flsTabs');
 		if (mdQueriesArray && mdQueriesArray.length) {
-			mdQueriesArray.forEach(mdQueriesItem => {
+			mdQueriesArray.forEach((mdQueriesItem) => {
 				// Подія
-				mdQueriesItem.matchMedia.addEventListener("change", function () {
+				mdQueriesItem.matchMedia.addEventListener('change', function () {
 					setTitlePosition(mdQueriesItem.itemsArray, mdQueriesItem.matchMedia);
 				});
 				setTitlePosition(mdQueriesItem.itemsArray, mdQueriesItem.matchMedia);
@@ -36,14 +44,22 @@ export function tabs() {
 	}
 	// Встановлення позицій заголовків
 	function setTitlePosition(tabsMediaArray, matchMedia) {
-		tabsMediaArray.forEach(tabsMediaItem => {
+		tabsMediaArray.forEach((tabsMediaItem) => {
 			tabsMediaItem = tabsMediaItem.item;
 			let tabsTitles = tabsMediaItem.querySelector('[data-fls-tabs-titles]');
-			let tabsTitleItems = tabsMediaItem.querySelectorAll('[data-fls-tabs-title]');
+			let tabsTitleItems = tabsMediaItem.querySelectorAll(
+				'[data-fls-tabs-title]'
+			);
 			let tabsContent = tabsMediaItem.querySelector('[data-fls-tabs-body]');
-			let tabsContentItems = tabsMediaItem.querySelectorAll('[data-fls-tabs-item]');
-			tabsTitleItems = Array.from(tabsTitleItems).filter(item => item.closest('[data-fls-tabs]') === tabsMediaItem);
-			tabsContentItems = Array.from(tabsContentItems).filter(item => item.closest('[data-fls-tabs]') === tabsMediaItem);
+			let tabsContentItems = tabsMediaItem.querySelectorAll(
+				'[data-fls-tabs-item]'
+			);
+			tabsTitleItems = Array.from(tabsTitleItems).filter(
+				(item) => item.closest('[data-fls-tabs]') === tabsMediaItem
+			);
+			tabsContentItems = Array.from(tabsContentItems).filter(
+				(item) => item.closest('[data-fls-tabs]') === tabsMediaItem
+			);
 			tabsContentItems.forEach((tabsContentItem, index) => {
 				if (matchMedia.matches) {
 					tabsContent.append(tabsTitleItems[index]);
@@ -64,7 +80,9 @@ export function tabs() {
 		const tabsActiveHashBlock = tabsActiveHash[0] == tabsBlockIndex;
 
 		if (tabsActiveHashBlock) {
-			const tabsActiveTitle = tabsBlock.querySelector('[data-fls-tabs-titles]>.--tab-active');
+			const tabsActiveTitle = tabsBlock.querySelector(
+				'[data-fls-tabs-titles]>.--tab-active'
+			);
 			tabsActiveTitle ? tabsActiveTitle.classList.remove('--tab-active') : null;
 		}
 		if (tabsContent.length) {
@@ -75,7 +93,8 @@ export function tabs() {
 				if (tabsActiveHashBlock && index == tabsActiveHash[1]) {
 					tabsTitles[index].classList.add('--tab-active');
 				}
-				tabsContentItem.hidden = !tabsTitles[index].classList.contains('--tab-active');
+				tabsContentItem.hidden =
+					!tabsTitles[index].classList.contains('--tab-active');
 			});
 		}
 	}
@@ -85,14 +104,20 @@ export function tabs() {
 		const tabsBlockIndex = tabsBlock.dataset.flsTabsIndex;
 		function isTabsAnamate(tabsBlock) {
 			if (tabsBlock.hasAttribute('data-fls-tabs-animate')) {
-				return tabsBlock.dataset.flsTabsAnimate > 0 ? Number(tabsBlock.dataset.flsTabsAnimate) : 500;
+				return tabsBlock.dataset.flsTabsAnimate > 0
+					? Number(tabsBlock.dataset.flsTabsAnimate)
+					: 500;
 			}
 		}
 		const tabsBlockAnimate = isTabsAnamate(tabsBlock);
 		if (tabsContent.length > 0) {
 			const isHash = tabsBlock.hasAttribute('data-fls-tabs-hash');
-			tabsContent = Array.from(tabsContent).filter(item => item.closest('[data-fls-tabs]') === tabsBlock);
-			tabsTitles = Array.from(tabsTitles).filter(item => item.closest('[data-fls-tabs]') === tabsBlock);
+			tabsContent = Array.from(tabsContent).filter(
+				(item) => item.closest('[data-fls-tabs]') === tabsBlock
+			);
+			tabsTitles = Array.from(tabsTitles).filter(
+				(item) => item.closest('[data-fls-tabs]') === tabsBlock
+			);
 			tabsContent.forEach((tabsContentItem, index) => {
 				if (tabsTitles[index].classList.contains('--tab-active')) {
 					if (tabsBlockAnimate) {
@@ -118,10 +143,21 @@ export function tabs() {
 		if (el.closest('[data-fls-tabs-title]')) {
 			const tabTitle = el.closest('[data-fls-tabs-title]');
 			const tabsBlock = tabTitle.closest('[data-fls-tabs]');
-			if (!tabTitle.classList.contains('--tab-active') && !tabsBlock.querySelector('.--slide')) {
-				let tabActiveTitle = tabsBlock.querySelectorAll('[data-fls-tabs-title].--tab-active');
-				tabActiveTitle.length ? tabActiveTitle = Array.from(tabActiveTitle).filter(item => item.closest('[data-fls-tabs]') === tabsBlock) : null;
-				tabActiveTitle.length ? tabActiveTitle[0].classList.remove('--tab-active') : null;
+			if (
+				!tabTitle.classList.contains('--tab-active') &&
+				!tabsBlock.querySelector('.--slide')
+			) {
+				let tabActiveTitle = tabsBlock.querySelectorAll(
+					'[data-fls-tabs-title].--tab-active'
+				);
+				tabActiveTitle.length
+					? (tabActiveTitle = Array.from(tabActiveTitle).filter(
+							(item) => item.closest('[data-fls-tabs]') === tabsBlock
+					  ))
+					: null;
+				tabActiveTitle.length
+					? tabActiveTitle[0].classList.remove('--tab-active')
+					: null;
 				tabTitle.classList.add('--tab-active');
 				setTabsStatus(tabsBlock);
 			}
