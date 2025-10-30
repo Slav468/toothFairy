@@ -1,1 +1,1 @@
-import "./sample.scss"
+import './sample.scss';

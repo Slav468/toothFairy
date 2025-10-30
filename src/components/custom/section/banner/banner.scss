@@ -28,6 +28,14 @@
 
 				@media (max-width: toEm($mobileSmall)) {
 					width: 100%;
+
+					& .banner-link__inner {
+						width: 100%;
+					}
+
+					& .link {
+						width: 100%;
+					}
 				}
 			}
 		}
@@ -43,6 +51,41 @@
 						30%
 				)
 				url('@img/banners/bannerBgLight.png');
+		}
+
+		&_white {
+			background: var(--color-background-bg-white, #ffffff);
+
+			& .banner__title,
+			& .banner__text,
+			& .banner-link__label {
+				color: var(--color-text-gray-dark, #363b45);
+			}
+
+			& .banner__img {
+				@include adaptiveValue('padding-block', 40, 20);
+				@include adaptiveValue('padding-inline', 40, 20);
+
+				flex: 1 1 678px;
+				justify-content: center;
+				align-items: center;
+
+				@media (max-width: toEm($tablet)) {
+					flex: 1 1 auto;
+				}
+
+				& img {
+					width: 100%;
+				}
+			}
+
+			& .banner__body {
+				flex: 1 1 700px;
+
+				@media (max-width: toEm($tablet)) {
+					flex: 1 1 auto;
+				}
+			}
 		}
 	}
 
@@ -86,7 +129,6 @@
 	}
 
 	&-link {
-		align-self: flex-end;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
@@ -107,13 +149,27 @@
 		&__buttons {
 			display: flex;
 			flex-wrap: wrap;
+			justify-content: flex-end;
+			align-items: flex-end;
+			gap: 8px;
+
+			&:has(.banner-link__inner + .banner-link__inner) {
+				& .banner-link__inner {
+					flex: 1 1 40%;
+
+					& .link {
+						width: 100%;
+					}
+				}
+			}
+		}
+
+		&__inner {
+			display: flex;
+			flex-direction: column;
 			justify-content: center;
 			align-items: center;
 			gap: 8px;
-
-			& .link {
-				flex: 1 1 40%;
-			}
 		}
 	}
 }

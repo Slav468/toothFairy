@@ -64,12 +64,13 @@
 	}
 
 	&_transparent {
-		border: 1px solid var(--button-border-dark, #363b45);
+		border: 1px solid var(--button-border-blue, #1077ff);
 
 		@media (any-hover: hover) {
 			&:hover {
 				color: var(--color-text-white, #ffffff);
 				background: var(--button-bg-dark, #363b45);
+				border-color: var(--button-bg-dark, #363b45);
 
 				& .link__svg {
 					& svg {

@@ -1,0 +1,27 @@
+<div data-fls-breadcrumb class="breadcrumb">
+	<div class="breadcrumb__container">
+		<nav aria-label="breadcrumb__nav">
+			<ul class="breadcrumb__list t5">
+				<each loop='item in [
+					{"href": "#","anchor": "Главная"},
+					{"href": "#","anchor": "База знаний"},
+				]'>
+
+					<if condition="'[[current]]' === '[[item.anchor]]'">
+						<li class="breadcrumb-item current" aria-current="page">
+							[[item.anchor]]
+						</li>
+					</if>
+					<else>
+						<li class="breadcrumb-item">
+							<a class='breadcrumb-item__link'
+								href="[[item.href]]">[[item.anchor]]</a>
+						</li>
+					</else>
+				</each>
+
+			</ul>
+		</nav>
+
+	</div>
+</div>

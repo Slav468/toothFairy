@@ -334,6 +334,16 @@
         "date": "28.10.2025",
         "start": 1761657629104,
         "end": 1761657997231
+      },
+      {
+        "date": "30.10.2025",
+        "start": 1761810399990,
+        "end": 1761810767120
+      },
+      {
+        "date": "30.10.2025",
+        "start": 1761811075835,
+        "end": 1761819167984
       }
     ],
     "files": [
@@ -486,7 +496,16 @@
       "simile.scss",
       "task.svg",
       "manager.svg",
-      "cross.svg"
+      "cross.svg",
+      "sample.js",
+      "spollers.js",
+      "knowledge.html",
+      "reason.html",
+      "reasonSection.html",
+      "contacts.scss",
+      "knowledge.scss",
+      "reason.scss",
+      "breadcrumbKnowledge.html"
     ]
   }
 }

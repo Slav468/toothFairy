@@ -21,26 +21,40 @@
 				</div>
 
 				<div class="banner-link">
-					<div class="t5 banner-link__label">Пробный период 7 дней
-					</div>
+
 
 					<div class="banner-link__buttons">
 
-						<if condition="[[secondBtn.hidden !== 'true']]">
-							<include
-								src="@components/custom/singleElement/link/link.html"
-								locals='{"mod":"[[secondBtn.mod]]","link":"[[secondBtn.link]]","text":"[[secondBtn.text]]"}'>
-							</include>
+						<if condition="[[firstBtn.hidden === 'true']]">
+							<div class="banner-link__inner">
+								<if condition="[[firstBtn.label === 'true']]">
+									<div class="t5 banner-link__label">
+										[[firstBtn.labelText]]
+									</div>
+								</if>
+
+								<include
+									src="@components/custom/singleElement/link/link.html"
+									locals='{"mod":"[[firstBtn.mod]]","link":"[[firstBtn.link]]","text":"[[firstBtn.text]]"}'>
+								</include>
+							</div>
 						</if>
 
-						<if condition="[[firstBtn.hidden !== 'true']]">
-							<include
-								src="@components/custom/singleElement/link/link.html"
-								locals='{"mod":"[[firstBtn.mod]]","link":"[[firstBtn.link]]","text":"[[firstBtn.text]]"}'>
-							</include>
+						<if condition="[[secondBtn.hidden === 'true']]">
+							<div class="banner-link__inner">
+								<if condition="[[secondBtn.label === 'true']]">
+									<div class="t5 banner-link__label">
+										[[secondBtn.labelText]]
+									</div>
+								</if>
+								<include
+									src="@components/custom/singleElement/link/link.html"
+									locals='{"mod":"[[secondBtn.mod]]","link":"[[secondBtn.link]]","text":"[[secondBtn.text]]"}'>
+								</include>
+							</div>
 						</if>
+
 					</div>
-
 
 				</div>
 			</div>
