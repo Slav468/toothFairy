@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { Glob, globSync } from 'glob';
+import { globSync } from 'glob';
 import path from 'path';
 import fs from 'fs';
 
@@ -23,6 +23,7 @@ const lang = JSON.parse(
 		'UTF-8'
 	)
 );
+
 // Формування псевдонімів для Vite
 const makeAliases = (aliases) => {
 	return Object.entries(aliases).reduce((acc, [key, value]) => {

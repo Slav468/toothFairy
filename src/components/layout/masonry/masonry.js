@@ -4,20 +4,21 @@ import { FLS } from '@js/common/functions.js';
 import Isotope from 'isotope-layout/js/isotope.js';
 // Підключення стилів
 import './masonry.scss';
-import masonry from 'isotope-layout/js/layout-modes/masonry';
 // Застосування
 function masonryRun() {
 	document.addEventListener('click', documentActions);
 	const isotope = document.querySelector('[data-fls-masonry]');
 	const isotopeItems = new Isotope(isotope, {
-		itemSelector: '.masonry-item',
+		itemSelector: '[data-fls-masonry-item]',
+		percentPosition: false,
 		masonry: {
+			columnWidth: '.masonry__item',
+			// fitWidth: true,
 			gutter: 24,
 		},
 	});
 	// Функціонал фільтру
 	function documentActions(e) {
-		e.preventDefault();
 		const targetElement = e.target;
 		if (targetElement.closest('[data-fls-masonry-filter-link]')) {
 			const filterItem = targetElement.closest(
@@ -36,6 +37,8 @@ function masonryRun() {
 
 			filterActiveItem.classList.remove('--active');
 			filterItem.classList.add('--active');
+
+			e.preventDefault();
 		}
 	}
 }

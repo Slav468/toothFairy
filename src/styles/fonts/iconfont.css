@@ -1,7 +1,7 @@
 @font-face { 
 	font-family: "iconfont"; 
 	font-display: swap;
-	src: url("E://Programming/WORK/toothFairy/src/assets/svgicons/preview/iconfont.woff2?1f0b65ffd25babe3e403eb28232cfcd7") format("woff2"); 
+	src: url("E://Programming/WORK/toothFairy/src/assets/svgicons/preview/iconfont.woff2?9bec17da4504c9f1bf67f9e60cde2161") format("woff2"); 
 } 
 [class*="--icon-"]::before{
 	font-family: iconfont; 

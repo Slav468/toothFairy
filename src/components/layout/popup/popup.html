@@ -30,3 +30,78 @@
 		</div>
 	</div>
 </div>
+
+<div data-fls-popup="popup-form" aria-hidden="true"
+	class="popup popup-form">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-cross"></use>
+				</svg>
+			</button>
+
+			<div class="popup__content">
+				<form id='popup-form' class='form' method="POST" action="#"
+					data-fls-form-novalidate>
+					<div class="form-head">
+						<div class="form-head__title h3">
+							<h3>Поможем подключить<br> и настроить Медпрайс для вас
+							</h3>
+
+							<div class="form-head__subtitle t4">
+								<p>Оставьте заявку и мы свяжемся с вами</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-body">
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-name">Name</label>
+							<input required type="text" name="form[name]"
+								placeholder="Имя*" class="input t4"
+								id='popup-form-name' autocomplete='off'
+								data-fls-input>
+						</fieldset>
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-email">Name</label>
+							<input required type="text" name="form[name]"
+								placeholder="Email*" class="input t4"
+								id='popup-form-email' autocomplete='off'
+								data-fls-input>
+						</fieldset>
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-phone">Phone*</label>
+							<input required type="tel" name="form[phone]"
+								class="input t4" id='popup-form-phone'
+								autocomplete='off' data-fls-input
+								data-fls-input-intl='ru, by, kz, cn'>
+						</fieldset>
+
+					</div>
+
+					<div class="form-footer">
+						<button type="submit" class="link link_primary"
+							data-fls-link>Отправить</button>
+						<div class="form-footer__agreement t5">
+							<p>Отправляя заявку, вы соглашаетесь <br> <a
+									href="#"><span>на
+										обработку и использование персональных
+										данных</span></a>
+							</p>
+						</div>
+					</div>
+				</form>
+
+			</div>
+
+		</div>
+	</div>
+</div>

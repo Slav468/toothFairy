@@ -2,16 +2,21 @@
 import templateConfig from '../template.config.js'
 // Логгер
 import logger from './logger.js'
-
+import fs from 'fs'
 import path from 'node:path'
 import { optimize } from 'svgo'
 import { readFile, writeFile } from 'fs/promises';
-import SVGFixer from 'oslllo-svg-fixer'
+
+// ---------------------------------------
+// import SVGFixer from 'oslllo-svg-fixer'
+// ---------------------------------------
 
 // Оптимізація SVG-іконок
 export async function svgOptimaze(iconsFiles) {
-	const srcDir = 'src/assets/svgicons';
-	const distDir = 'src/assets/svgicons/fixed';
+	const srcDir = 'src/assets/svgicons'
+	const distDir = 'src/assets/svgicons/fixed'
+
+	!fs.existsSync(distDir) ? fs.mkdirSync(distDir) : null
 
 	logger('_ICONS_OPT_START')
 
@@ -19,7 +24,7 @@ export async function svgOptimaze(iconsFiles) {
 	// Convert SVG strokes to paths and optimize SVG
 	const convertAndOptimizeSvg = async (file, srcDir, distDir) => {
 		const filePath = path.join(srcDir, file)
-		const outputFilePath = path.join(distDir, file)
+		const outputFilePath = path.join(distDir, file).replace('\\svgicons\\', '\\svgicons\\fixed\\')
 
 		try {
 			let outlinedSvg = await readFile(filePath, 'utf8')
@@ -53,12 +58,13 @@ export async function svgOptimaze(iconsFiles) {
 		await convertAndOptimizeSvg(iconsFiles[index], '', '')
 	}
 
-	try {
-		await SVGFixer(srcDir, distDir, { throwIfDestinationDoesNotExist: false }).fix().then(() => {
-			logger('_ICONS_OPT_END')
-		})
-	} catch (err) {
-		console.log(err)
-		throw err;
-	}
+
+	// try {
+	// 	await SVGFixer(srcDir, distDir, { throwIfDestinationDoesNotExist: false }).fix().then(() => {
+	// 		logger('_ICONS_OPT_END')
+	// 	})
+	// } catch (err) {
+	// 	console.log(err)
+	// 	throw err;
+	// }
 }
