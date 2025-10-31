@@ -38,6 +38,14 @@
 					left: 0;
 				}
 			}
+
+			& .links {
+				width: 100%;
+
+				& .link:not(.link_primary, .link_transparent) {
+					border: 1px solid var(--color-text-gray, #363b45);
+				}
+			}
 		}
 	}
 
@@ -49,6 +57,7 @@
 		@media (max-width: toEm($tablet)) {
 			flex-direction: column;
 			align-items: center;
+			width: 100%;
 		}
 	}
 
@@ -61,6 +70,11 @@
 			& .menu__link {
 				color: var(--color-text-blue, #1077ff);
 			}
+		}
+
+		@media (max-width: toEm($tablet)) {
+			width: 100%;
+			border-bottom: 1px solid var(--button-border-bottom-gray, #e0e0e0);
 		}
 	}
 

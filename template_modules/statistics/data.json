@@ -343,7 +343,18 @@
       {
         "date": "30.10.2025",
         "start": 1761811075835,
-        "end": 1761819167984
+        "end": 1761819273501,
+        "type": "build"
+      },
+      {
+        "date": "30.10.2025",
+        "start": 1761820808546,
+        "end": 1761823807275
+      },
+      {
+        "date": "31.10.2025",
+        "start": 1761895282015,
+        "end": 1761906938019
       }
     ],
     "files": [
@@ -505,7 +516,13 @@
       "contacts.scss",
       "knowledge.scss",
       "reason.scss",
-      "breadcrumbKnowledge.html"
+      "breadcrumbKnowledge.html",
+      "baseSection.html",
+      "base.html",
+      "popup.js",
+      "base.scss",
+      "filter.json",
+      "masonry.scss"
     ]
   }
 }

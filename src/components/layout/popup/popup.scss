@@ -90,7 +90,7 @@ body::after {
 			@include adaptiveValue('width', 42, 31);
 			@include adaptiveValue('height', 42, 31);
 
-			fill: var(--color-text-white, #ffffff);
+			color: var(--color-text-white, #ffffff);
 		}
 	}
 

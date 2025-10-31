@@ -37,13 +37,14 @@
 		}
 
 		&::after {
-			content: '\f10d';
+			content: '\f112';
 			flex: 0 0 10px;
 			align-self: stretch;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			font-family: 'iconfont';
+			font-family: 'iconfont', sans-serif;
+			font-size: 12px;
 			transition: all 0.3s ease 0s;
 
 			.--select-open & {

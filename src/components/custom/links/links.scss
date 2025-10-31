@@ -1,7 +1,14 @@
 .links {
 	display: flex;
-	flex-direction: row;
-	justify-content: flex-start;
+	flex-wrap: wrap;
+	justify-content: center;
 	align-items: center;
-	gap: 24px;
+
+	@include adaptiveValue('gap', 24, 8);
+
+	@media (max-width: toEm($mobileSmall)) {
+		& .link {
+			width: 100%;
+		}
+	}
 }

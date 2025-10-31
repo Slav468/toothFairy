@@ -114,7 +114,9 @@ class Popup {
 		this.buildPopup();
 		this.eventsPopup();
 	}
+
 	buildPopup() {}
+
 	eventsPopup() {
 		// Клік по всьому документі
 		document.addEventListener(
@@ -202,6 +204,7 @@ class Popup {
 			}
 		}
 	}
+
 	open(selectorValue) {
 		if (bodyLockStatus) {
 			// Якщо перед відкриттям попапа був режим lock
@@ -315,6 +318,7 @@ class Popup {
 			}
 		}
 	}
+
 	close(selectorValue) {
 		if (
 			selectorValue &&
@@ -379,12 +383,14 @@ class Popup {
 
 		FLS(`_FLS_POPUP_CLOSE`, this.previousOpen.selector);
 	}
+
 	// Отримання хешу
 	_getHash() {
 		if (this.options.hashSettings.location) {
 			this.hash = `#${this.targetOpen.selector}`;
 		}
 	}
+
 	_openToHash() {
 		let classInHash = window.location.hash.replace('#', '');
 
@@ -398,13 +404,16 @@ class Popup {
 		}
 		if (classInHash) this.open(classInHash);
 	}
+
 	// Встановлення хеша
 	_setHash() {
 		history.pushState('', '', this.hash);
 	}
+
 	_removeHash() {
 		history.pushState('', '', window.location.href.split('#')[0]);
 	}
+
 	_focusCatch(e) {
 		const focusable = this.targetOpen.element.querySelectorAll(this._focusEl);
 		const focusArray = Array.prototype.slice.call(focusable);
@@ -419,6 +428,7 @@ class Popup {
 			e.preventDefault();
 		}
 	}
+
 	_focusTrap() {
 		const focusable = this.previousOpen.element.querySelectorAll(this._focusEl);
 		if (!this.isOpen && this.lastFocusEl) {

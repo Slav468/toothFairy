@@ -1,0 +1,41 @@
+<section class="section" id='base' data-fls-section>
+	<div class="section__container">
+		<div class="section__content">
+			<div class="section-head">
+				<h1 class="section-head__title h1">
+					База знаний <span>Медпрайс</span>
+				</h1>
+				<div class="section-head__subtitle t2">
+					<p>Добро пожаловать в Базу
+						Знаний! Здесь всё, что поможет вам управлять прайсом без
+						лишних усилий.</p>
+				</div>
+
+				<div class="links" data-fls-links>
+					<include
+						src="@components/custom/singleElement/link/link.html"
+						locals='{
+            "mod":"link_transparent",
+            "link":"#",
+            "text":"Попробовать бесплатно"
+          }'></include>
+
+					<include
+						src="@components/custom/singleElement/link/link.html"
+						locals='{
+            "mod":"link_primary",
+            "link":"#",
+            "text":"Заказать звонок"
+          }'></include>
+
+				</div>
+			</div>
+			<div class="section-body">
+				<include
+					src="@components/custom//section/baseSection/base.html"
+					locals='{}'>
+				</include>
+			</div>
+		</div>
+	</div>
+</section>
