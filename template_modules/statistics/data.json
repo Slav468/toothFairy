@@ -361,6 +361,17 @@
         "start": 1761908115934,
         "end": 1761915687323,
         "type": "build"
+      },
+      {
+        "date": "03.11.2025",
+        "start": 1762156043150,
+        "end": 1762164125420
+      },
+      {
+        "date": "03.11.2025",
+        "start": 1762169182714,
+        "end": 1762179892719,
+        "type": "build"
       }
     ],
     "files": [
@@ -528,7 +539,10 @@
       "popup.js",
       "base.scss",
       "filter.json",
-      "masonry.scss"
+      "masonry.scss",
+      "video.html",
+      "video.scss",
+      "videoBg2.png"
     ]
   }
 }

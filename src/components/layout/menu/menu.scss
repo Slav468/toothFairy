@@ -7,6 +7,7 @@
 	&__body {
 		@media (max-width: toEm($tablet)) {
 			position: fixed;
+			z-index: 2;
 			top: 0;
 			left: -100%;
 			overflow: auto;

@@ -44,7 +44,10 @@
 	}
 
 	// .tabs__body
-	&__body {
+	&__body:not([hidden]) {
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		width: 100%;
 	}
 }

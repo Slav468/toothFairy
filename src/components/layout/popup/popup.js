@@ -25,8 +25,9 @@ class Popup {
 			fixElementSelector: '[data-fls-lp]', // Атрибут для елементів із лівим паддингом (які fixed)
 			// Для об'єкту попапа
 			attributeMain: 'data-fls-popup',
-			youtubeAttribute: 'data-fls-popup-youtube', // Атрибут для коду youtube
-			youtubePlaceAttribute: 'data-fls-popup-youtube-place', // Атрибут для вставки ролика youtube
+			youtubeAttribute: 'data-fls-popup-video', // Атрибут для коду youtube
+			youtubePlaceAttribute: 'data-fls-popup-video-place', // Атрибут для вставки ролика youtube
+			youtubeVideoTitle: 'data-fls-popup-video-title', // Атрибут для назви ролика youtube
 			setAutoplayYoutube: true,
 			// Зміна класів
 			classes: {
@@ -40,8 +41,8 @@ class Popup {
 			closeEsc: true, // Закриття ESC
 			bodyLock: true, // Блокування скролла
 			hashSettings: {
-				location: true, // Хеш в адресному рядку
-				goHash: true, // Перехід по наявності в адресному рядку
+				location: false, // Хеш в адресному рядку
+				goHash: false, // Перехід по наявності в адресному рядку
 			},
 			on: {
 				// Події
@@ -51,22 +52,24 @@ class Popup {
 				afterClose: function () {},
 			},
 		};
-		this.youTubeCode;
 		this.isOpen = false;
 		// Поточне вікно
 		this.targetOpen = {
 			selector: false,
 			element: false,
+			videoCode: null, // Добавляем хранение видео кода для конкретного попапа
 		};
 		// Попереднє відкрите
 		this.previousOpen = {
 			selector: false,
 			element: false,
+			videoCode: null,
 		};
 		// Останнє закрите
 		this.lastClosed = {
 			selector: false,
 			element: false,
+			videoCode: null,
 		};
 		this._dataValue = false;
 		this.hash = false;
@@ -126,23 +129,37 @@ class Popup {
 				const buttonOpen = e.target.closest(
 					`[${this.options.attributeOpenButton}]`
 				);
+
 				if (buttonOpen) {
 					e.preventDefault();
+					e.stopPropagation(); // Останавливаем всплытие события
+
 					this._dataValue = buttonOpen.getAttribute(
 						this.options.attributeOpenButton
 					)
 						? buttonOpen.getAttribute(this.options.attributeOpenButton)
 						: 'error';
-					this.youTubeCode = buttonOpen.getAttribute(
+					const videoCode = buttonOpen.getAttribute(
 						this.options.youtubeAttribute
 					)
 						? buttonOpen.getAttribute(this.options.youtubeAttribute)
 						: null;
+
 					if (this._dataValue !== 'error') {
 						if (!this.isOpen) this.lastFocusEl = buttonOpen;
 						this.targetOpen.selector = `${this._dataValue}`;
+						this.targetOpen.videoCode = videoCode; // Сохраняем видео код для конкретного попапа
 						this._selectorOpen = true;
-						this.open();
+
+						// Если это тот же попап, что уже открыт, просто обновляем видео
+						if (
+							this.isOpen &&
+							this.targetOpen.selector === this.previousOpen.selector
+						) {
+							this._updateVideoInOpenPopup(videoCode);
+						} else {
+							this.open();
+						}
 						return;
 					} else {
 						FLS(`_FLS_POPUP_NOATTR`);
@@ -153,10 +170,18 @@ class Popup {
 				const buttonClose = e.target.closest(
 					`[${this.options.attributeCloseButton}]`
 				);
+				if (buttonClose) {
+					e.preventDefault();
+					e.stopPropagation(); // Останавливаем всплытие события
+					this.close();
+					return;
+				}
+
+				// Закрытие по клику вне контента попапа (только если клик не на кнопке открытия)
 				if (
-					buttonClose ||
-					(!e.target.closest(`[${this.options.classes.popupContent}]`) &&
-						this.isOpen)
+					!e.target.closest(`[${this.options.classes.popupContent}]`) &&
+					this.isOpen &&
+					!e.target.closest(`[${this.options.attributeOpenButton}]`)
 				) {
 					e.preventDefault();
 					this.close();
@@ -213,6 +238,7 @@ class Popup {
 				!this.isOpen
 					? true
 					: false;
+
 			// Якщо ввести значення селектора (селектор настроюється в options)
 			if (
 				selectorValue &&
@@ -236,30 +262,15 @@ class Popup {
 
 			if (this.targetOpen.element) {
 				// YouTube
+				// Используем видео код из targetOpen, если он не был установлен через кнопку
 				const codeVideo =
-					this.youTubeCode ||
+					this.targetOpen.videoCode ||
 					this.targetOpen.element.getAttribute(
 						`${this.options.youtubeAttribute}`
 					);
+
 				if (codeVideo) {
-					const urlVideo = `https://www.youtube.com/embed/${codeVideo}?rel=0&showinfo=0&autoplay=1`;
-					const iframe = document.createElement('iframe');
-					const autoplay = this.options.setAutoplayYoutube ? 'autoplay;' : '';
-					iframe.setAttribute('allowfullscreen', '');
-					iframe.setAttribute('allow', `${autoplay}; encrypted-media`);
-					iframe.setAttribute('src', urlVideo);
-					if (
-						!this.targetOpen.element.querySelector(
-							`[${this.options.youtubePlaceAttribute}]`
-						)
-					) {
-						this.targetOpen.element
-							.querySelector('[data-fls-popup-content]')
-							.setAttribute(`${this.options.youtubePlaceAttribute}`, '');
-					}
-					this.targetOpen.element
-						.querySelector(`[${this.options.youtubePlaceAttribute}]`)
-						.appendChild(iframe);
+					this._createVideoIframe(codeVideo);
 				}
 				if (this.options.hashSettings.location) {
 					// Отримання хешу та його виставлення
@@ -294,6 +305,7 @@ class Popup {
 				// Запам'ятаю це відчинене вікно. Воно буде останнім відкритим
 				this.previousOpen.selector = this.targetOpen.selector;
 				this.previousOpen.element = this.targetOpen.element;
+				this.previousOpen.videoCode = this.targetOpen.videoCode;
 
 				this._selectorOpen = false;
 				this.isOpen = true;
@@ -319,6 +331,55 @@ class Popup {
 		}
 	}
 
+	// Обновление видео в уже открытом попапе
+	_updateVideoInOpenPopup(videoCode) {
+		if (videoCode) {
+			this.targetOpen.videoCode = videoCode;
+			this._createVideoIframe(videoCode);
+
+			// Обновляем предыдущее открытое окно
+			this.previousOpen.videoCode = videoCode;
+
+			FLS(`_FLS_POPUP_VIDEO_UPDATED`, videoCode);
+		}
+	}
+
+	// Создаем iframe для видео
+	_createVideoIframe(codeVideo) {
+		const urlVideo = `https://vkvideo.ru/video_ext.php?${codeVideo}&hd=3&mute=0&autoplay=1`;
+		const iframe = document.createElement('iframe');
+		const autoplay = this.options.setAutoplayYoutube ? 'autoplay' : '';
+		iframe.setAttribute('allowfullscreen', '');
+		iframe.setAttribute(
+			'allow',
+			`${autoplay}; encrypted-media; fullscreen; picture-in-picture;`
+		);
+		iframe.setAttribute('src', urlVideo);
+		iframe.setAttribute('frameborder', 0);
+		iframe.setAttribute('allowfullscreen', '');
+		iframe.setAttribute('width', '100%');
+		iframe.setAttribute('height', '100%');
+		iframe.setAttribute('loading', 'lazy');
+		iframe.setAttribute('title', 'Vk video player');
+
+		if (
+			!this.targetOpen.element.querySelector(
+				`[${this.options.youtubePlaceAttribute}]`
+			)
+		) {
+			this.targetOpen.element
+				.querySelector('[data-fls-popup-content]')
+				.setAttribute(`${this.options.youtubePlaceAttribute}`, '');
+		}
+
+		// Очищаем контейнер перед добавлением нового видео
+		const videoContainer = this.targetOpen.element.querySelector(
+			`[${this.options.youtubePlaceAttribute}]`
+		);
+		videoContainer.innerHTML = '';
+		videoContainer.prepend(iframe);
+	}
+
 	close(selectorValue) {
 		if (
 			selectorValue &&
@@ -340,17 +401,15 @@ class Popup {
 				},
 			})
 		);
-		// YouTube
+		// YouTube - очищаем видео при закрытии
 		if (
 			this.targetOpen.element.querySelector(
 				`[${this.options.youtubePlaceAttribute}]`
 			)
 		) {
-			setTimeout(() => {
-				this.targetOpen.element.querySelector(
-					`[${this.options.youtubePlaceAttribute}]`
-				).innerHTML = '';
-			}, 500);
+			this.targetOpen.element.querySelector(
+				`[${this.options.youtubePlaceAttribute}]`
+			).innerHTML = '';
 		}
 		this.previousOpen.element.removeAttribute(this.options.classes.popupActive);
 		// aria-hidden
@@ -365,7 +424,11 @@ class Popup {
 		if (this._selectorOpen) {
 			this.lastClosed.selector = this.previousOpen.selector;
 			this.lastClosed.element = this.previousOpen.element;
+			this.lastClosed.videoCode = this.previousOpen.videoCode;
 		}
+		// Сбрасываем видео код
+		this.targetOpen.videoCode = null;
+
 		// Після закриття
 		this.options.on.afterClose(this);
 		// Створюємо свою подію після закриття попапа
@@ -398,9 +461,12 @@ class Popup {
 			`[${this.options.attributeOpenButton}="${classInHash}"]`
 		);
 		if (openButton) {
-			this.youTubeCode = openButton.getAttribute(this.options.youtubeAttribute)
+			const videoCode = openButton.getAttribute(this.options.youtubeAttribute)
 				? openButton.getAttribute(this.options.youtubeAttribute)
 				: null;
+			if (videoCode) {
+				this.targetOpen.videoCode = videoCode;
+			}
 		}
 		if (classInHash) this.open(classInHash);
 	}

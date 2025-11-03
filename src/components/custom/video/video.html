@@ -1,0 +1,26 @@
+<div data-fls-video class="video">
+
+	<div class="video__content">
+		<button class="video__button" type="button"
+			data-fls-popup-link='popup-video' data-fls-popup-video='[[id]]'>
+			<span class="video__icon">
+				<svg>
+					<use xlink:href="__spritemap#sprite-play"></use>
+				</svg>
+			</span>
+		</button>
+
+		<div class="video__img">
+			<img src="@img/videos/[[imgSrc]]" alt="video preview"
+				loading='lazy' decoding='async' width='[[width]]'
+				height='[[height]]'>
+		</div>
+	</div>
+
+	<if condition="'[[title]]'">
+		<div class="t3 video__text">
+			<p>[[title]]</p>
+		</div>
+	</if>
+
+</div>
