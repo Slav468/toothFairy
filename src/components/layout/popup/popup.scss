@@ -250,10 +250,26 @@ body::after {
 				text-align: start;
 			}
 
+			&__subtitle {
+				text-align: start;
+			}
+
 			&__video {
+				overflow: auto;
 				display: flex;
 				flex-direction: column;
 				gap: 24px;
+				max-height: 590px;
+				scrollbar-width: thin;
+
+				& .video {
+					&__content {
+						aspect-ratio: 326 / 181;
+					}
+
+					&__img {
+					}
+				}
 
 				@media (max-width: toEm($tablet)) {
 					width: 100%;

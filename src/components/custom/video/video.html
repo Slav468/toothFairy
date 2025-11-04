@@ -2,7 +2,8 @@
 
 	<div class="video__content">
 		<button class="video__button" type="button"
-			data-fls-popup-link='popup-video' data-fls-popup-video='[[id]]'>
+			aria-label="Play video" data-fls-popup-link='popup-video'
+			data-fls-popup-video='[[id]]'>
 			<span class="video__icon">
 				<svg>
 					<use xlink:href="__spritemap#sprite-play"></use>
@@ -13,7 +14,7 @@
 		<div class="video__img">
 			<img src="@img/videos/[[imgSrc]]" alt="video preview"
 				loading='lazy' decoding='async' width='[[width]]'
-				height='[[height]]'>
+				height='[[height]]' fetchpriority="high">
 		</div>
 	</div>
 

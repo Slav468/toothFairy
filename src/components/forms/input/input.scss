@@ -23,15 +23,30 @@ textarea {
 
 	&.--form-error {
 	}
+
+	@media (any-hover: hover) {
+		&:hover {
+			border-color: var(--color-background-bg-blue-light, #c2ddff);
+		}
+	}
 }
 
 .input[placeholder]:not([data-fls-placeholder-nohiden]) {
 	&::placeholder {
-		transition: opacity 0.3s;
+		color: var(--color-text-gray-20, #acacac);
+		transition: opacity 0.1s;
 	}
 
-	&:focus::placeholder {
-		opacity: 0;
+	&:focus {
+		border-color: var(--button-border-blue, #1077ff);
+
+		.form__label {
+			color: var(--button-border-blue, #1077ff);
+		}
+
+		&::placeholder {
+			opacity: 0;
+		}
 	}
 }
 

@@ -146,13 +146,18 @@
 			}
 
 			&_check {
-				color: var(--color-text-white, #ffffff);
 				background-color: var(--el-green, #30d158);
 				border-radius: 50%;
+
+				& svg {
+					color: var(--color-text-white, #ffffff);
+				}
 			}
 
 			&_cross {
-				color: var(--color-text-gray-light, #6c6c6c);
+				& svg {
+					color: var(--color-text-gray-light, #6c6c6c);
+				}
 			}
 		}
 

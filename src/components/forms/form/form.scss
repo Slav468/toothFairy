@@ -15,12 +15,29 @@
 		flex: 1 1 280px;
 		position: relative;
 		display: flex;
-		align-items: center;
+		flex-direction: column;
 		width: 100%;
+		text-align: start;
+
+		&:has(.input:focus) {
+			& .form__label {
+				display: block;
+				color: var(--button-border-blue, #1077ff);
+				opacity: 1;
+			}
+		}
 	}
 
 	&__label {
+		position: absolute;
+		top: 50%;
 		display: none;
+		text-align: start;
+		color: var(--color-text-gray-20, #acacac);
+		transition: opacity 0.3s ease 0s, display 0s ease 0s allow-discrete,
+			translate 0.3s ease 0.2s;
+		translate: 0 -150%;
+		padding-inline-start: 16px;
 	}
 
 	&-head {
@@ -38,8 +55,6 @@
 	&-body {
 		display: flex;
 		flex-wrap: wrap;
-
-		// grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 
 		@include adaptiveValue('gap', 40, 16);
 

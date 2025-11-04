@@ -1,7 +1,10 @@
 <header data-fls-header class="header" data-fls-header-scroll
 	data-fls-header-scroll-show>
 	<div class="header__container">
-		<include src="@components/custom/logo/logo.html" locals='{}'>
+		<include src="@components/custom/logo/logo.html" locals='{
+			"width":"226",
+			"height":"87"
+		}'>
 		</include>
 		<include src="@components/layout/menu/menu.html"
 			locals='{"active":"[[active]]"}'></include>
