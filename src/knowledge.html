@@ -1,0 +1,34 @@
+<template src="@components/templates/breadcrumb/breadcrumb.html"
+	locals='{
+		"title":"knowledge",
+		"lang":"ru",
+		"preloader": {
+			"enable":"false",
+			"once":"false"
+		},
+		"keywords":"",
+		"description":""
+	}'>
+	<block name="header">
+		<include src="@components/layout/header/header.html"
+			locals='{"active":"База знаний"}'></include>
+	</block>
+	<block name="breadcrumb">
+		<include
+			src="@components/custom/breadcrumb/breadcrumbKnowledge.html"
+			locals='{"current":"База знаний"}'>
+		</include>
+	</block>
+	<block name="main">
+		<include src="@components/pages/knowledge/knowledge.html"
+			locals='{}'></include>
+	</block>
+	<block name="footer">
+		<include src="@components/layout/footer/footer.html" locals='{}'>
+		</include>
+	</block>
+	<block name="popup">
+		<include src="@components/layout/popup/popup.html" locals='{}'>
+		</include>
+	</block>
+</template>

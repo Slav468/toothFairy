@@ -1,0 +1,72 @@
+.promo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	@include adaptiveValue('gap', 0, 24);
+
+	background: var(--color-background-bg-white, #ffffff);
+
+	// .promo__content
+	&__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		@include adaptiveValue('gap', 40, 24);
+
+		@media (max-width: toEm($mobileSmall)) {
+			align-items: stretch;
+		}
+	}
+
+	// .promo__description
+	&__description {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		max-width: 920px;
+
+		@include adaptiveValue('gap', 24, 16);
+		@include adaptiveValue('margin-block-start', 100, 24);
+	}
+
+	// .promo__title
+	&__title {
+		text-align: center;
+	}
+
+	// .promo__text
+	&__text {
+		text-align: center;
+		color: var(--color-text-gray-light, #6c6c6c);
+	}
+
+	// .promo__links
+	&__links {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+
+		@include adaptiveValue('gap', 24, 8);
+
+		@media (max-width: toEm($mobileSmall)) {
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+
+	&__img {
+		width: 100%;
+		max-width: #{$maxWidth}px;
+		pointer-events: none;
+		user-select: none;
+
+		@include adaptiveValue('margin-block-start', -70, 0);
+
+		& img {
+			width: 100%;
+		}
+	}
+}

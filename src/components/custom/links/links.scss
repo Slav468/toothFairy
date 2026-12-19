@@ -1,0 +1,14 @@
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+
+	@include adaptiveValue('gap', 24, 8);
+
+	@media (max-width: toEm($mobileSmall)) {
+		& .link {
+			width: 100%;
+		}
+	}
+}

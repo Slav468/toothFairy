@@ -1,0 +1,79 @@
+<script type="module" src="@components/pages/index/index.js"></script>
+<link rel="stylesheet" href="@components/pages/index/index.scss">
+
+<main class="page page_index">
+  <include src="@components/custom/section/promo/promo.html"
+    locals='{}'>
+  </include>
+
+  <include
+    src="@components/custom/section/controlSection/controlSection.html"
+    locals='{}'>
+  </include>
+
+  <include
+    src="@components/custom/section/programsSection/programsSection.html"
+    locals='{}'>
+  </include>
+
+  <include src="@components/custom/section/riddle/riddle.html"
+    locals='{}'>
+  </include>
+
+  <include
+    src="@components/custom/section/possibilitiesSection/possibilitiesSection.html"
+    locals='{}'>
+  </include>
+
+  <include src="@components/custom/section/banner/banner.html" locals='{
+      "blockMod":"",
+      "backMod":"",
+			"imgName":"bannerImg.png",
+      "title":"Повысьте эффективность работы вашей клиники за счет оптимизации ценообразования!",
+      "text":"Забудьте о ручном обновлении прайс-листов и сложных расчетах. Автоматизируйте процессы и сосредоточьтесь на главном — ваших пациентах.",
+      "width":"920",
+      "height":"395",
+			"firstBtn": {
+				"hidden": "true",
+        "label": "true",
+				"labelText":"Пробный период 7 дней",
+				"mod":"link_dark",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			},
+			"secondBtn": {
+				"hidden": "false",
+        "label": "false",
+				"labelText":"Попробовать бесплатно",
+				"mod":"link_transparent",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			}
+
+    }'>
+  </include>
+
+  <include
+    src="@components/custom/section/basisSection/basisSection.html"
+    locals='{}'>
+  </include>
+
+  <include
+    src="@components/custom/section/functionalitySection/functionalitySection.html"
+    locals='{}'>
+  </include>
+
+  <include
+    src="@components/custom/section/improvementsSection/improvementsSection.html"
+    locals='{}'>
+  </include>
+
+  <include src="@components/custom/section/faqSection/faqSection.html"
+    locals='{}'>
+  </include>
+
+  <include src="@components/custom/section/sample/sample.html"
+    locals='{}'>
+  </include>
+
+</main>

@@ -1,0 +1,56 @@
+// <INPUT>
+// Сніппет (HTML): inp
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+textarea {
+	appearance: none;
+	outline: none;
+}
+
+.input {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	padding: 17px 16px;
+	text-align: start;
+	border-bottom: 1px solid var(--border-gray-20, #e4e4e4);
+	cursor: text;
+
+	&.--form-focus {
+	}
+
+	&.--form-error {
+	}
+
+	@media (any-hover: hover) {
+		&:hover {
+			border-color: var(--color-background-bg-blue-light, #c2ddff);
+		}
+	}
+}
+
+.input[placeholder]:not([data-fls-placeholder-nohiden]) {
+	&::placeholder {
+		color: var(--color-text-gray-20, #acacac);
+		transition: opacity 0.1s;
+	}
+
+	&:focus {
+		border-color: var(--button-border-blue, #1077ff);
+
+		.form__label {
+			color: var(--button-border-blue, #1077ff);
+		}
+
+		&::placeholder {
+			opacity: 0;
+		}
+	}
+}
+
+textarea.input {
+	padding: 0;
+	resize: vertical;
+}

@@ -1,0 +1,80 @@
+@font-face { 
+	font-family: "iconfont"; 
+	font-display: swap;
+	src: url("E://Programming/WORK/toothFairy/src/assets/svgicons/preview/iconfont.woff2?9bec17da4504c9f1bf67f9e60cde2161") format("woff2"); 
+} 
+[class*="--icon-"]::before{
+	font-family: iconfont; 
+}
+	[class*="--icon-wup"]::before { 
+		content: "\f101"; 
+	} 
+	[class*="--icon-vk"]::before { 
+		content: "\f102"; 
+	} 
+	[class*="--icon-tg"]::before { 
+		content: "\f103"; 
+	} 
+	[class*="--icon-task"]::before { 
+		content: "\f104"; 
+	} 
+	[class*="--icon-sheets"]::before { 
+		content: "\f105"; 
+	} 
+	[class*="--icon-plus"]::before { 
+		content: "\f106"; 
+	} 
+	[class*="--icon-play"]::before { 
+		content: "\f107"; 
+	} 
+	[class*="--icon-phone"]::before { 
+		content: "\f108"; 
+	} 
+	[class*="--icon-peoples"]::before { 
+		content: "\f109"; 
+	} 
+	[class*="--icon-manager"]::before { 
+		content: "\f10a"; 
+	} 
+	[class*="--icon-mail"]::before { 
+		content: "\f10b"; 
+	} 
+	[class*="--icon-eyenot"]::before { 
+		content: "\f10c"; 
+	} 
+	[class*="--icon-eye"]::before { 
+		content: "\f10d"; 
+	} 
+	[class*="--icon-cube"]::before { 
+		content: "\f10e"; 
+	} 
+	[class*="--icon-crown"]::before { 
+		content: "\f10f"; 
+	} 
+	[class*="--icon-cross"]::before { 
+		content: "\f110"; 
+	} 
+	[class*="--icon-cornerArrowUp"]::before { 
+		content: "\f111"; 
+	} 
+	[class*="--icon-cornerArrowDown"]::before { 
+		content: "\f112"; 
+	} 
+	[class*="--icon-cornerArrow"]::before { 
+		content: "\f113"; 
+	} 
+	[class*="--icon-class"]::before { 
+		content: "\f114"; 
+	} 
+	[class*="--icon-circle"]::before { 
+		content: "\f115"; 
+	} 
+	[class*="--icon-chess"]::before { 
+		content: "\f116"; 
+	} 
+	[class*="--icon-checked"]::before { 
+		content: "\f117"; 
+	} 
+	[class*="--icon-arrow"]::before { 
+		content: "\f118"; 
+	} 

@@ -1,0 +1,54 @@
+.breadcrumb {
+	display: flex;
+	margin-block: 24px 40px;
+
+	&__container {
+		width: 100%;
+	}
+
+	&__nav {
+		display: flex;
+	}
+
+	// .breadcrumb__list
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+
+		@include adaptiveValue('gap', 10, 4);
+	}
+
+	&-item {
+		display: flex;
+
+		@include adaptiveValue('gap', 10, 4);
+
+		color: var(--color-text-gray-light, #6c6c6c);
+		text-wrap: nowrap;
+
+		&::after {
+			content: '/';
+			color: var(--color-text-gray-light, #6c6c6c);
+		}
+
+		&.current {
+			color: var(--color-text-gray-dark, #363b45);
+
+			&::after {
+				content: none;
+			}
+		}
+
+		// .breadcrumb-item__link
+		&__link {
+			text-wrap: nowrap;
+			transition: color 0.3s ease;
+
+			@media (any-hover: hover) {
+				&:hover {
+					color: var(--color-text-blue, #1077ff);
+				}
+			}
+		}
+	}
+}

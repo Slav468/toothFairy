@@ -1,0 +1,43 @@
+<section class="promo" id='promo' data-fls-promo>
+  <div class="promo__container">
+
+    <div class="promo__content">
+      <div class="promo__description">
+
+        <h1 class="h1 promo__title"><span>Медпрайс</span> <br>
+          Программа
+          для медицинских центров, косметологий и много другого</h1>
+        <div class="t2 promo__text">
+          <p>Управление прайс-листами: просто,
+            понятно, эффективно</p>
+        </div>
+      </div>
+
+      <div class="promo__links">
+
+        <include src="@components/custom/singleElement/link/link.html"
+          locals='{
+            "mod":"link_transparent",
+            "link":"#",
+            "text":"Зарегистрироваться"
+          }'></include>
+
+        <a href="#" data-fls-popup-link='popup-form'
+          class='link link_primary' data-fls-link>
+          Заказать звонок
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="promo__img">
+    <picture>
+      <source srcset="@img/promo/promo-img-mob.webp"
+        media="(max-width: 479px)" type='image/webp'>
+      <img src="@img/promo/promo-img.webp" alt="promo"
+        data-fls-image-ignore>
+    </picture>
+  </div>
+</section>

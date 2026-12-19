@@ -1,0 +1,73 @@
+.reason {
+	display: flex;
+	width: 100%;
+
+	// .reason__content
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		width: 100%;
+	}
+
+	&-item {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 24px;
+		width: 100%;
+
+		@media (max-width: toEm($tablet)) {
+			flex-direction: column;
+		}
+
+		// .reason-item__img
+		&__img {
+			overflow: hidden;
+			max-width: 676px;
+			border-radius: 16px;
+
+			& img {
+				aspect-ratio: 676 / 548;
+				object-fit: cover;
+			}
+		}
+
+		// .reason-item__description
+		&__description {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: flex-start;
+			gap: 16px;
+			max-width: 815px;
+		}
+
+		// .reason-item__title
+		&__title {
+			text-align: start;
+		}
+
+		// .reason-item__text
+		&__text {
+			text-align: start;
+
+			p {
+				margin: 16px 0;
+			}
+
+			ul {
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+
+			ul,
+			li {
+				list-style: disc;
+				list-style-position: inside;
+			}
+		}
+	}
+}

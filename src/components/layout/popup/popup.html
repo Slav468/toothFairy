@@ -1,0 +1,202 @@
+<link rel="stylesheet" href="@components/layout/popup/popup.scss">
+
+<div data-fls-popup="popup-thanks" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+
+			<div class="popup__icon">
+				<svg>
+					<use xlink:href="__spritemap#sprite-checked"></use>
+				</svg>
+			</div>
+
+			<div data-fls-popup-content class="popup__description">
+				<!-- Контент -->
+
+				<h5 class='popup__title t1'>Данные успешно отправлены!</h5>
+
+				<div class="popup__text t4">
+					<p>
+						В течении короткого времени наш менеджер свяжется с вами.
+					</p>
+				</div>
+
+			</div>
+
+			<button data-fls-popup-close type="button"
+				class="popup__close link link_primary">
+				Закрыть
+			</button>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="popup-video" aria-hidden="true"
+	class="popup popup-video">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+
+			<button data-fls-popup-close type="button"
+				class="popup__close link link_primary">
+				<svg>
+					<use xlink:href="__spritemap#sprite-cross"></use>
+				</svg>
+			</button>
+
+			<div class="popup__wrapper">
+				<div class="popup__content" data-fls-popup-content>
+
+				</div>
+
+				<div class="popup__video"
+					data-fls-dynamic=".popup-video .popup__body, 991.98">
+
+					<div class="popup__subtitle t4">
+						Следующие видео
+					</div>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246532&hash=e9697f0248bf01ac&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246535&hash=94ed26bb2aa12980&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246535&hash=94ed26bb2aa12980&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246535&hash=94ed26bb2aa12980&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246535&hash=94ed26bb2aa12980&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+					<include src="@components/custom/video/video.html" locals='{
+						"id": "oid=-17406378&id=456246535&hash=94ed26bb2aa12980&hd=3&mute=0",
+						"imgSrc":"videoBg.png",
+						"width":"326",
+						"height":"181",
+						"title":"Регистрация и перенос данных "
+					}'></include>
+
+
+				</div>
+
+			</div>
+
+			<div class="popup__title t4">
+				<p>Регистрация и перенос данных</p>
+			</div>
+
+			<button type='button'
+				class="link link_primary popup-video__button">
+				Следующее видео
+				<span>
+					<svg>
+						<use xlink:href="__spritemap#sprite-cornerArrow"></use>
+					</svg>
+				</span>
+			</button>
+
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="popup-form" aria-hidden="true"
+	class="popup popup-form">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-cross"></use>
+				</svg>
+			</button>
+
+			<div class="popup__content">
+				<form id='popup-form' class='form' method="POST" action="#"
+					data-fls-form-novalidate>
+					<div class="form-head">
+						<div class="form-head__title h3">
+							<h3>Поможем подключить<br> и настроить Медпрайс для вас
+							</h3>
+
+							<div class="form-head__subtitle t4">
+								<p>Оставьте заявку и мы свяжемся с вами</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="form-body">
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-name">Имя*</label>
+							<input required type="text" name="form[name]"
+								placeholder="Имя*" class="input t4"
+								id='popup-form-name' autocomplete='off'
+								data-fls-input>
+						</fieldset>
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-email">Email*</label>
+							<input required type="text" name="form[name]"
+								placeholder="Email*" class="input t4"
+								id='popup-form-email' autocomplete='off'
+								data-fls-input>
+						</fieldset>
+
+						<fieldset class="form__field">
+							<label class='form__label t4'
+								for="popup-form-phone">Телефон*</label>
+							<input required type="tel" name="form[phone]"
+								class="input t4" id='popup-form-phone'
+								autocomplete='off' data-fls-input
+								data-fls-input-intl='ru, by, kz, cn'>
+						</fieldset>
+
+					</div>
+
+					<div class="form-footer">
+						<button type="submit" class="link link_primary"
+							data-fls-link>Отправить</button>
+						<div class="form-footer__agreement t5">
+							<p>Отправляя заявку, вы соглашаетесь <br> <a
+									href="#"><span>на
+										обработку и использование персональных
+										данных</span></a>
+							</p>
+						</div>
+					</div>
+				</form>
+
+			</div>
+
+		</div>
+	</div>
+</div>

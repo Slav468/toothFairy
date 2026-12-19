@@ -1,0 +1,84 @@
+.form {
+	@include adaptiveValue('padding', 24, 12);
+
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 40px;
+	width: 100%;
+	background: var(--color-background-bg-white, #ffffff);
+	border-radius: 16px;
+
+	// .form__field
+	&__field {
+		flex: 1 1 280px;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		text-align: start;
+
+		&:has(.input:focus) {
+			& .form__label {
+				display: block;
+				color: var(--button-border-blue, #1077ff);
+				opacity: 1;
+			}
+		}
+	}
+
+	&__label {
+		position: absolute;
+		top: 50%;
+		display: none;
+		text-align: start;
+		color: var(--color-text-gray-20, #acacac);
+		transition: opacity 0.3s ease 0s, display 0s ease 0s allow-discrete,
+			translate 0.3s ease 0.2s;
+		translate: 0 -150%;
+		padding-inline-start: 16px;
+	}
+
+	&-head {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		cursor: default;
+
+		// .form-head__title
+		&__title {
+			text-align: start;
+		}
+	}
+
+	&-body {
+		display: flex;
+		flex-wrap: wrap;
+
+		@include adaptiveValue('gap', 40, 16);
+
+		width: 100%;
+	}
+
+	&-footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		gap: 8px;
+		width: 100%;
+
+		&__agreement {
+			text-align: start;
+
+			& a span {
+				@media (any-hover: hover) {
+					&:hover {
+						text-decoration: underline;
+						color: var(--color-text-gray-hover, #bababa);
+					}
+				}
+			}
+		}
+	}
+}

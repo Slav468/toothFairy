@@ -1,0 +1,199 @@
+// <SELECT>
+// Сніппет (HTML): sel
+.select {
+	position: relative;
+	display: flex;
+	width: 100%;
+	min-width: 0;
+
+	// .select__body
+	&__body {
+		position: relative;
+		display: flex;
+		width: 100%;
+		border-bottom: 1px solid var(--border-gray-20, #e4e4e4);
+	}
+
+	// .select__title
+	&__title {
+		display: flex;
+		width: 100%;
+		padding: 17px 16px;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	// .select__value
+	&__value {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		min-width: 0;
+
+		> * {
+			flex: 1 1 auto;
+		}
+
+		&::after {
+			content: '\f112';
+			flex: 0 0 10px;
+			align-self: stretch;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			font-family: 'iconfont', sans-serif;
+			font-size: 12px;
+			transition: all 0.3s ease 0s;
+
+			.--select-open & {
+				transform: rotate(-180deg);
+			}
+		}
+
+		&.--select-pseudo-label {
+			&::before {
+				content: attr(data-pseudo-label);
+				opacity: 0.5;
+			}
+		}
+	}
+
+	// .select__content
+	&__content {
+		flex: 1 1 auto;
+		overflow: hidden;
+		font-weight: 400;
+
+		@include adaptiveValue('font-size', 20, 16);
+		@include adaptiveValue('line-height', 26, 20.8);
+
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		color: var(--color-text-gray-light, #6c6c6c);
+	}
+
+	// .select__text
+	&__text {
+		flex: 1 1 auto;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	&__input {
+		width: 100%;
+		height: 100%;
+		padding: 0 10px;
+		background-color: transparent;
+
+		.--select-active & {
+			&::placeholder {
+				color: #000000;
+			}
+		}
+
+		.--select-focus & {
+			&::placeholder {
+				opacity: 0.5;
+			}
+		}
+	}
+
+	// .select__options
+	&__options {
+		position: absolute;
+		top: calc(100% + toRem(5));
+		left: 0;
+		min-width: 100%;
+		background: var(--color-background-bg-white, #ffffff);
+		border: 1px solid #e4e4e4;
+		border-radius: 8px;
+	}
+
+	// .select__scroll
+	&__scroll {
+		overflow: hidden auto;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		// Максимальна висота
+		max-height: toRem(200);
+
+		// Стилі скроллбару
+		.simplebar-scrollbar {
+			&::before {
+				opacity: 1;
+			}
+		}
+	}
+
+	// .select__option
+	&__option {
+		width: 100%;
+		padding: 5px 10px;
+		font-weight: 400;
+
+		@include adaptiveValue('font-size', 20, 16);
+		@include adaptiveValue('line-height', 26, 20.8);
+
+		text-align: left;
+		color: inherit;
+		cursor: pointer;
+
+		&.--select-selected {
+			background-color: #eeeeee;
+		}
+
+		@media (any-hover: hover) {
+			&:hover {
+				background-color: var(--color-background-bg-page, #f5f7f9);
+			}
+		}
+	}
+
+	// Конструкція додаткових даних
+	&__row {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	&__asset {
+	}
+
+	&__text {
+	}
+
+	&--show-top {
+		.select__options {
+			top: auto;
+			bottom: calc(100% + toRem(5));
+		}
+	}
+
+	// Стан селекту
+	&.--select-open {
+	}
+
+	&.--select-disabled {
+	}
+
+	&.--select-active {
+	}
+
+	&.--select-focus {
+	}
+
+	&.--select-multiple {
+	}
+
+	&.--select-checkbox {
+	}
+}
+
+// Тег
+.--select-tag {
+	cursor: pointer;
+}

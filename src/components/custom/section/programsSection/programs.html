@@ -1,0 +1,17 @@
+<div class="programs" data-fls-programs>
+	<div class="programs__list">
+		<fetch
+			url="@components/custom/section/programsSection/programs.json">
+			<each loop='item in response'>
+				<div class="programs__item">
+					<span class="programs__svg">
+						<svg>
+							<use xlink:href="__spritemap#sprite-circle"></use>
+						</svg>
+					</span>
+					<span class="programs__text t4">[[item.text]]</span>
+				</div>
+			</each>
+		</fetch>
+	</div>
+</div>

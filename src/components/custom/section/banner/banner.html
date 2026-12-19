@@ -1,0 +1,63 @@
+<section class="banner" id='banner' data-fls-banner>
+	<div class="banner__container">
+		<div class="banner__content [[blockMod]] [[backMod]]">
+			<div class="banner__img">
+				<img src="@img/banners/[[imgName]]" alt="banners content"
+					loading="lazy" decoding="async" width='[[width]]'
+					height='[[height]]'>
+			</div>
+
+			<div class="banner__body">
+				<div class="banner__description">
+					<div class="h3 banner__title">
+						<h3>
+							[[title]]
+						</h3>
+					</div>
+					<div class="t4 banner__text">
+						<p>
+							[[text]]
+						</p>
+					</div>
+				</div>
+
+				<div class="banner-link">
+
+					<div class="banner-link__buttons">
+
+						<if condition="[[firstBtn.hidden === 'true']]">
+							<div class="banner-link__inner">
+								<if condition="[[firstBtn.label === 'true']]">
+									<div class="t5 banner-link__label">
+										[[firstBtn.labelText]]
+									</div>
+								</if>
+
+								<include
+									src="@components/custom/singleElement/link/link.html"
+									locals='{"mod":"[[firstBtn.mod]]","link":"[[firstBtn.link]]","text":"[[firstBtn.text]]"}'>
+								</include>
+							</div>
+						</if>
+
+						<if condition="[[secondBtn.hidden === 'true']]">
+							<div class="banner-link__inner">
+								<if condition="[[secondBtn.label === 'true']]">
+									<div class="t5 banner-link__label">
+										[[secondBtn.labelText]]
+									</div>
+								</if>
+								<include
+									src="@components/custom/singleElement/link/link.html"
+									locals='{"mod":"[[secondBtn.mod]]","link":"[[secondBtn.link]]","text":"[[secondBtn.text]]"}'>
+								</include>
+							</div>
+						</if>
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,142 @@
+.footer {
+	background: var(--color-background-bg-white, #ffffff);
+
+	@include adaptiveValue('margin-block-start', 160, 80);
+
+	&-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 24px;
+
+		@include adaptiveValue('padding', 40, 8);
+
+		&__heading {
+			flex: 1 1 30%;
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+
+			@media (max-width: toEm($mobileSmall)) {
+				align-items: center;
+			}
+
+			& .logo {
+				@include adaptiveValue('max-width', 288, 164);
+
+				aspect-ratio: 288 / 111;
+
+				@media (max-width: toEm($mobileSmall)) {
+					aspect-ratio: 164 / 66;
+				}
+			}
+		}
+
+		&__body {
+			flex: 1 1 30%;
+			display: flex;
+			justify-content: center;
+		}
+
+		&__links {
+			flex: 1 1 30%;
+		}
+
+		&__slogan {
+			text-align: start;
+		}
+	}
+
+	&-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+
+		&__list {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 16px;
+
+			@media (max-width: toEm($mobileSmall)) {
+				width: 100%;
+			}
+		}
+
+		&__item {
+			@media (any-hover: hover) {
+				&:hover {
+					& .footer-nav__link {
+						color: var(--color-text-gray-hover, #bababa);
+					}
+				}
+			}
+
+			@media (max-width: toEm($mobileSmall)) {
+				width: 100%;
+			}
+
+			& .link {
+				@media (max-width: toEm($mobileSmall)) {
+					width: 100%;
+				}
+			}
+		}
+	}
+
+	&-links {
+		display: flex;
+		justify-content: flex-end;
+
+		@media (max-width: toEm($mobile)) {
+			justify-content: center;
+		}
+
+		&__list {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: 6px;
+
+			@media (max-width: toEm($mobile)) {
+				align-items: center;
+			}
+		}
+
+		&__item {
+			padding-block: 5px;
+
+			@media (any-hover: hover) {
+				&:hover {
+					& .footer-links__link {
+						color: var(--color-text-gray-hover, #bababa);
+					}
+				}
+			}
+		}
+
+		&__link {
+			text-wrap: nowrap;
+		}
+	}
+
+	&-bottom {
+		position: relative;
+		left: 50%;
+		overflow: hidden;
+		width: 100vw;
+		border-top: 1px solid var(--color-border-gray-light, #6c6c6c);
+		transform: translateX(-50%);
+
+		@include adaptiveValue('padding-block', 24, 12);
+
+		&__link {
+			@media (any-hover: hover) {
+				&:hover {
+					color: var(--color-text-gray-hover, #bababa);
+				}
+			}
+		}
+	}
+}

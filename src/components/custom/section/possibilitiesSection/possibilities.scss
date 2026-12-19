@@ -1,0 +1,18 @@
+.possibilities {
+	display: flex;
+	width: 100%;
+
+	& .tabs__navigation {
+		@media (max-width: toEm($tablet)) {
+			position: relative;
+			left: 8px;
+			overflow: auto;
+			width: 100vw;
+			border-radius: 40px 0 0 40px;
+
+			& .tabs__title:last-child {
+				margin-right: 12px;
+			}
+		}
+	}
+}

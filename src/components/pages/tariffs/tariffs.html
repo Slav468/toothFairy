@@ -1,0 +1,58 @@
+<script type="module"
+	src="@components/pages/tariffs/tariffs.js"></script>
+<link rel="stylesheet" href="@components/pages/tariffs/tariffs.scss">
+
+<main class="page page_tariffs">
+
+	<include
+		src="@components/custom//section/tariffSection/tarifSection.html"
+		locals='{}'>
+	</include>
+
+	<include
+		src="@components/custom//section/noticeSection/noticeSection.html"
+		locals='{}'>
+	</include>
+
+	<include
+		src="@components/custom//section/additionSection/additionSection.html"
+		locals='{}'>
+	</include>
+
+	<include src="@components/custom/section/banner/banner.html" locals='{
+			"blockMod":"banner__content_reverse",
+			"backMod":"banner__content_light",
+			"imgName":"bannerImgLight.png",
+			"title":"Используйте возможности по максимуму",
+			"text":"Забудьте о ручном обновлении прайс-листов и сложных расчетах. Автоматизируйте процессы и сосредоточьтесь  на главном — ваших пациентах.",
+			"width":"758",
+      "height":"412",
+			"firstBtn": {
+				"hidden": "true",
+				"label": "true",
+				"labelText":"Пробный период 7 дней",
+				"mod":"link_dark",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			},
+			"secondBtn": {
+				"hidden": "false",
+				"label": "true",
+				"labelText":"Попробовать бесплатно",
+				"mod":"link_dark",
+				"link":"#",
+				"text":"Попробовать бесплатно"
+			}
+		}'>
+	</include>
+
+	<include
+		src="@components/custom/section/basisSection/basisSection.html"
+		locals='{}'>
+	</include>
+
+	<include src="@components/custom/section/faqSection/faqSection.html"
+		locals='{}'>
+	</include>
+
+</main>

@@ -1,0 +1,104 @@
+.video {
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	aspect-ratio: 16 / 9;
+	width: 100%;
+	max-width: 1097px;
+
+	&__content {
+		position: relative;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 100%;
+		border-radius: 8px;
+	}
+
+	&__text {
+		text-align: start;
+	}
+
+	// .video__button
+	&__button {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		height: 100%;
+		border: none;
+
+		&::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(
+				--color-background-transparent-black-200,
+				rgba(0, 0, 0, 0.2)
+			);
+			opacity: 1;
+			transition: opacity 0.3s ease;
+			pointer-events: none;
+		}
+	}
+
+	&__img {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+
+		& img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	&__icon {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		aspect-ratio: 1 / 1;
+		width: percent(87, 1097);
+		min-width: 62px;
+		border: 2px solid var(--color-background-bg-white, #ffffff);
+		border-radius: 50%;
+		opacity: 1;
+		transition: opacity 0.3s ease;
+
+		& svg {
+			aspect-ratio: 1 / 1;
+			width: percent(42, 87);
+			margin-left: 7px;
+			transition: scale 0.3s ease;
+			fill: var(--color-background-bg-white, #ffffff);
+		}
+	}
+
+	@media (any-hover: hover) {
+		&:hover {
+			& .video {
+				&__button {
+					&::before {
+						opacity: 0;
+					}
+				}
+
+				&__icon {
+					opacity: 0;
+				}
+			}
+		}
+	}
+}

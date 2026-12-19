@@ -1,0 +1,32 @@
+.programs {
+	// .programs__list
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+	}
+
+	// .programs__item
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	&__svg {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 12px;
+		height: 12px;
+
+		& svg {
+			width: 100%;
+			height: 100%;
+			fill: var(--color-background-bg-blue, #1077ff);
+		}
+	}
+}

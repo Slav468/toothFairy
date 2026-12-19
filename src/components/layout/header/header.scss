@@ -1,0 +1,17 @@
+.header {
+	background: var(--color-background-bg-white, #ffffff);
+
+	// .header__container
+	&__container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		@include adaptiveValue('padding-block', 24, 0);
+
+		& .logo {
+			position: relative;
+			z-index: 3;
+		}
+	}
+}

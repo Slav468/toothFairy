@@ -1,0 +1,23 @@
+.logo {
+	display: flex;
+	aspect-ratio: 226 / 87;
+
+	@include adaptiveValue('max-width', 225, 140);
+
+	@media (max-width: toEm($mobileSmall)) {
+		aspect-ratio: 140 / 56;
+	}
+
+	&__link {
+		display: inline-block;
+		width: 100%;
+		height: 100%;
+
+	}
+
+	&__img {
+		display: block;
+		width: 100%;
+		object-fit: cover;
+	}
+}
